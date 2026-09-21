@@ -1,0 +1,31 @@
+================================================================================
+AI HEALTHMATE - FINAL EXPERIMENTAL RESULTS
+================================================================================
+
+MODEL COMPARISON
+--------------------------------------------------------------------------------
+                    Model  Accuracy  Macro Precision  Macro Recall  Macro F1  Weighted F1
+Centralized Random Forest  0.870900              NaN           NaN  0.869400     0.871000
+   Hospital 1 Local Model  0.889600              NaN           NaN       NaN          NaN
+   Hospital 2 Local Model  0.877600              NaN           NaN       NaN          NaN
+   Hospital 3 Local Model  0.887800              NaN           NaN       NaN          NaN
+   Federated Global Model  0.885576         0.895498      0.884548  0.885614     0.886504
+
+FEDERATED LEARNING ROUND RESULTS
+--------------------------------------------------------------------------------
+ round  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1
+     1  0.884483         0.892054      0.882577  0.882523     0.884156
+     2  0.888334         0.895267      0.888380  0.887075     0.888550
+     3  0.888594         0.895421      0.889433  0.888107     0.889222
+     4  0.889375         0.899687      0.891230  0.889955     0.890433
+     5  0.885576         0.895498      0.884548  0.885614     0.886504
+     5  0.885576         0.895498      0.884548  0.885614     0.886504
+
+FEDERATED VS CENTRALIZED OBSERVED DIFFERENCE
+--------------------------------------------------------------------------------
+Accuracy improvement: 1.47 percentage points
+Macro F1 improvement: 1.62 percentage points
+Weighted F1 improvement: 1.55 percentage points
+
+Methodological note:
+The centralized Random Forest and federated neural-network models use different model architectures and training procedures. Therefore, the comparison represents the observed experimental results rather than a controlled architecture-identical benchmark.

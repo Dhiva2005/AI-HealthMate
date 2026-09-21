@@ -1,0 +1,30 @@
+AI HealthMate
+│
+├── backend/
+│   └── main.py
+│
+├── frontend/
+│   ├── app/
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   └── layout.tsx
+│   ├── package.json
+│   └── next.config.ts
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│
+├── src/
+│   ├── preprocess.py
+│   ├── train_model.py
+│   ├── evaluate_model.py
+│   ├── predict.py
+│   ├── recommend.py
+│   ├── service.py
+│   └── healthmate.py
+│
+├── .gitignore
+└── README.md

@@ -1,0 +1,23 @@
+AI HEALTHMATE
+CENTRALIZED vs FEDERATED MODEL COMPARISON
+======================================================================
+
+Centralized Random Forest:
+Accuracy: 87.09%
+Macro F1: 86.94%
+Weighted F1: 87.10%
+
+Federated Global Neural Network:
+Accuracy: 88.56%
+Macro Precision: 89.55%
+Macro Recall: 88.45%
+Macro F1: 88.56%
+Weighted F1: 88.65%
+
+Difference:
+Accuracy: +1.47 percentage points
+Macro F1: +1.62 percentage points
+Weighted F1: +1.55 percentage points
+
+Methodological note:
+The centralized Random Forest and federated neural network use different model architectures. The federated global model was evaluated on the combined hospital test datasets. Therefore, the comparison describes observed performance under the respective experimental setups and should not be interpreted as a controlled architecture-only comparison.
