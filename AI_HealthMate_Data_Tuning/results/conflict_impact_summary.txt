@@ -1,0 +1,18 @@
+
+AI HealthMate - Conflict Impact Analysis
+========================================
+Total dataset records: 96,088
+Unique symptom patterns: 91,210
+Conflicting patterns: 4,046
+Patterns with exactly 2 disease labels:
+3,427
+Patterns with 3 or more disease labels:
+619
+
+Generated reports:
+- conflict_label_frequencies.csv
+- most_common_conflicting_disease_pairs.csv
+- conflict_label_count_distribution.csv
+
+This analysis identifies ambiguity in the dataset. It does not
+determine which disease label is correct. No source data was modified.

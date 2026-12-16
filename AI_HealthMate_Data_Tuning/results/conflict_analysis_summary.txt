@@ -1,0 +1,20 @@
+
+AI HealthMate - Conflicting Symptom Pattern Analysis
+====================================================
+Dataset records: 96,088
+Symptom features: 230
+Disease classes: 100
+Unique symptom patterns: 91,210
+Repeated symptom patterns: 4,046
+Conflicting symptom patterns: 4,046
+Rows in conflicting patterns: 8,924
+
+Generated files:
+- repeated_symptom_patterns.csv
+- conflicting_symptom_patterns.csv
+- conflicting_pattern_disease_details.csv
+
+Note:
+Conflicting patterns require investigation. They do not automatically
+mean that the dataset contains incorrect records. No source data
+was modified.

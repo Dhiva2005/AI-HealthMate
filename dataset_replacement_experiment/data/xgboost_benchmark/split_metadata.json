@@ -1,0 +1,15 @@
+{
+  "dataset": "xgboost_clean_dataset.csv",
+  "total_records": 153755,
+  "feature_count": 377,
+  "disease_classes": 412,
+  "train_records": 123004,
+  "test_records": 30751,
+  "test_size": 0.2,
+  "random_state": 42,
+  "train_classes": 412,
+  "test_classes": 412,
+  "train_test_pattern_overlap": 0,
+  "hash_collision_count": 0,
+  "label_encoding": "sklearn LabelEncoder"
+}

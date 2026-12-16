@@ -1,0 +1,15 @@
+pattern_id,disease,record_count,csv_line_numbers
+PATTERN_028564,dental caries,1,39160
+PATTERN_028564,gum disease,1,29023
+PATTERN_027976,dental caries,1,39829
+PATTERN_027976,gum disease,1,28435
+PATTERN_028665,dental caries,1,38869
+PATTERN_028665,gum disease,1,29124
+PATTERN_028350,dental caries,1,39568
+PATTERN_028350,gum disease,1,28809
+PATTERN_028014,dental caries,1,39449
+PATTERN_028014,gum disease,1,28473
+PATTERN_028321,dental caries,1,39990
+PATTERN_028321,gum disease,1,28780
+PATTERN_028440,dental caries,1,39253
+PATTERN_028440,gum disease,1,28899

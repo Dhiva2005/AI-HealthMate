@@ -1,46 +1,71 @@
+
 from pathlib import Path
+import json
+import re
 import sys
 
+import lightgbm as lgb
+import numpy as np
+import pandas as pd
 
 # ============================================================
 # PATH CONFIGURATION
 # ============================================================
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+EXPERIMENT_DIR = ROOT_DIR / "dataset_replacement_experiment"
+
+MODEL_PATH = (
+    EXPERIMENT_DIR
+    / "models"
+    / "lightgbm"
+    / "lightgbm_412_classes.txt"
+)
+
+FEATURE_MAPPING_PATH = (
+    EXPERIMENT_DIR
+    / "models"
+    / "lightgbm"
+    / "lightgbm_feature_mapping.json"
+)
+
+FEATURE_LIST_PATH = (
+    EXPERIMENT_DIR
+    / "data"
+    / "xgboost_benchmark"
+    / "feature_list.json"
+)
+
+LABEL_MAPPING_PATH = (
+    EXPERIMENT_DIR
+    / "data"
+    / "xgboost_benchmark"
+    / "label_mapping.json"
+)
+
 SRC_DIR = ROOT_DIR / "src"
 
 if str(SRC_DIR) not in sys.path:
-    sys.path.append(str(SRC_DIR))
+    sys.path.insert(0, str(SRC_DIR))
 
-
-# ============================================================
-# IMPORT PROJECT MODULES
-# ============================================================
-
-from predict import (
-    load_model_data,
-    normalize_symptom,
-    predict_disease,
-)
-
+from predict import normalize_symptom
 from recommend import get_recommendations
 
 
 # ============================================================
-# SAFETY CONFIGURATION
+# CONFIGURATION
 # ============================================================
+
+EXPECTED_FEATURES = 377
+EXPECTED_CLASSES = 412
 
 MIN_SYMPTOMS_WARNING = 2
 LOW_CONFIDENCE_THRESHOLD = 50.0
 
-
 # ============================================================
 # EMERGENCY / RED-FLAG SYMPTOMS
 # ============================================================
-
-# These symptoms do not diagnose an emergency.
-# They only trigger a safety warning asking the user to
-# seek urgent professional medical attention.
 
 EMERGENCY_SYMPTOMS = {
     "chest pain",
@@ -62,34 +87,265 @@ EMERGENCY_SYMPTOMS = {
 
 
 # ============================================================
-# HEALTHMATE SERVICE
+# LIGHTGBM PREDICTION SERVICE
 # ============================================================
 
 class HealthMateService:
 
+    """
+    AI HealthMate prediction service using the trained
+    412-class LightGBM model.
+
+    Model scores are not clinically calibrated probabilities.
+    They must not be interpreted as medical diagnoses.
+    """
+
     def __init__(self):
-        """
-        Initialize the AI HealthMate service.
 
-        Loads:
-        - trained Random Forest model
-        - symptom list
-        - disease label mapping
-        """
+        self.model = None
+        self.symptoms = []
+        self.model_feature_names = []
+        self.label_mapping = {}
+        self.disease_classes = []
 
-        self.model, self.symptoms, self.label_map = load_model_data()
+        self._load_model()
+        self._load_features()
+        self._load_label_mapping()
+        self._validate_model_metadata()
+
+    # ========================================================
+    # LOAD LIGHTGBM MODEL
+    # ========================================================
+
+    def _load_model(self):
+
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"LightGBM model not found: {MODEL_PATH}"
+            )
+
+        self.model = lgb.Booster(
+            model_file=str(MODEL_PATH)
+        )
+
+        print("LightGBM model loaded successfully.")
+        print("Model path:", MODEL_PATH)
+
+    # ========================================================
+    # LOAD FEATURE MAPPING
+    # ========================================================
+
+    def _load_features(self):
+
+        required_files = [
+            FEATURE_MAPPING_PATH,
+            FEATURE_LIST_PATH
+        ]
+
+        missing_files = [
+            str(path)
+            for path in required_files
+            if not path.exists()
+        ]
+
+        if missing_files:
+            raise FileNotFoundError(
+                "Required feature files are missing:\n"
+                + "\n".join(missing_files)
+            )
+
+        with open(
+            FEATURE_MAPPING_PATH,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            feature_mapping = json.load(file)
+
+        with open(
+            FEATURE_LIST_PATH,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            feature_list = json.load(file)
+
+        if not isinstance(feature_mapping, dict):
+            raise ValueError(
+                "Feature mapping must be a JSON object."
+            )
+
+        if not isinstance(feature_list, list):
+            raise ValueError(
+                "Feature list must be a JSON array."
+            )
+
+        # Sort by the numeric suffix:
+        # symptom_0, symptom_1, ..., symptom_376
+
+        def feature_index(name):
+
+            match = re.fullmatch(
+                r"symptom_(\d+)",
+                name
+            )
+
+            if not match:
+                raise ValueError(
+                    f"Invalid internal feature name: {name}"
+                )
+
+            return int(match.group(1))
+
+        ordered_keys = sorted(
+            feature_mapping.keys(),
+            key=feature_index
+        )
+
+        expected_keys = [
+            f"symptom_{index}"
+            for index in range(EXPECTED_FEATURES)
+        ]
+
+        if ordered_keys != expected_keys:
+            raise ValueError(
+                "Feature mapping does not contain the expected "
+                "continuous sequence symptom_0 to symptom_376."
+            )
+
+        self.model_feature_names = ordered_keys
+
+        self.symptoms = [
+            str(feature_mapping[key]).strip()
+            for key in ordered_keys
+        ]
+
+        if len(self.symptoms) != EXPECTED_FEATURES:
+            raise ValueError(
+                f"Expected {EXPECTED_FEATURES} symptoms, "
+                f"found {len(self.symptoms)}."
+            )
+
+        if len(set(self.symptoms)) != len(self.symptoms):
+            raise ValueError(
+                "Duplicate symptom names found in feature mapping."
+            )
+
+        # Confirm that the feature list uses the same order.
+
+        if feature_list != self.symptoms:
+            raise ValueError(
+                "feature_list.json and "
+                "lightgbm_feature_mapping.json do not match "
+                "in feature names or order."
+            )
+
+        print(
+            f"Loaded {len(self.symptoms)} symptom features."
+        )
+
+    # ========================================================
+    # LOAD DISEASE LABEL MAPPING
+    # ========================================================
+
+    def _load_label_mapping(self):
+
+        if not LABEL_MAPPING_PATH.exists():
+            raise FileNotFoundError(
+                f"Disease mapping not found: {LABEL_MAPPING_PATH}"
+            )
+
+        with open(
+            LABEL_MAPPING_PATH,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            raw_mapping = json.load(file)
+
+        if not isinstance(raw_mapping, dict):
+            raise ValueError(
+                "Disease label mapping must be a JSON object."
+            )
+
+        self.label_mapping = {}
+
+        for encoded_label, disease in raw_mapping.items():
+
+            index = int(encoded_label)
+            disease_name = str(disease).strip()
+
+            if not disease_name:
+                raise ValueError(
+                    f"Empty disease name for class {index}."
+                )
+
+            self.label_mapping[index] = disease_name
+
+        expected_labels = set(range(EXPECTED_CLASSES))
+
+        if set(self.label_mapping.keys()) != expected_labels:
+            raise ValueError(
+                "Disease mapping must contain exactly "
+                f"{EXPECTED_CLASSES} labels from 0 to 411."
+            )
+
+        self.disease_classes = [
+            self.label_mapping[index]
+            for index in range(EXPECTED_CLASSES)
+        ]
+
+        if len(set(self.disease_classes)) != EXPECTED_CLASSES:
+            raise ValueError(
+                "Duplicate disease names found in label mapping."
+            )
+
+        print(
+            f"Loaded {len(self.disease_classes)} disease classes."
+        )
+
+    # ========================================================
+    # VALIDATE MODEL METADATA
+    # ========================================================
+
+    def _validate_model_metadata(self):
+
+        model_features = self.model.num_feature()
+
+        if model_features != EXPECTED_FEATURES:
+            raise ValueError(
+                f"LightGBM expects {model_features} features, "
+                f"but the service has {EXPECTED_FEATURES}."
+            )
+
+        model_classes = self.model.num_model_per_iteration()
+
+        if model_classes != EXPECTED_CLASSES:
+            raise ValueError(
+                f"LightGBM has {model_classes} output classes, "
+                f"but the mapping contains {EXPECTED_CLASSES}."
+            )
+
+        # Check the actual feature names stored in the model.
+
+        stored_feature_names = self.model.feature_name()
+
+        if stored_feature_names != self.model_feature_names:
+            raise ValueError(
+                "Feature names in the LightGBM model do not "
+                "match the saved feature mapping. "
+                "Check the training feature order."
+            )
+
+        print("Model metadata validation successful.")
+        print("Model features:", model_features)
+        print("Model classes:", model_classes)
 
     # ========================================================
     # CONFIDENCE LEVEL
     # ========================================================
 
     def get_confidence_level(self, model_score):
-        """
-        Convert the model score into a simple confidence level.
-
-        IMPORTANT:
-        This is a model score, not a clinical probability.
-        """
 
         if model_score >= 70:
             return "high"
@@ -104,18 +360,6 @@ class HealthMateService:
     # ========================================================
 
     def check_emergency_symptoms(self, symptoms):
-        """
-        Check whether any provided symptom matches a
-        red-flag symptom.
-
-        The check is performed using the original user
-        symptom text so that emergency symptoms do not
-        need to exist in the ML dataset.
-
-        Returns:
-            emergency_warning: bool
-            emergency_matches: list
-        """
 
         emergency_matches = []
 
@@ -126,17 +370,104 @@ class HealthMateService:
 
             normalized = str(symptom).strip().lower()
 
-            if not normalized:
-                continue
-
-            if normalized in EMERGENCY_SYMPTOMS:
-
-                if normalized not in emergency_matches:
-                    emergency_matches.append(normalized)
+            if (
+                normalized in EMERGENCY_SYMPTOMS
+                and normalized not in emergency_matches
+            ):
+                emergency_matches.append(normalized)
 
         return (
             len(emergency_matches) > 0,
             emergency_matches
+        )
+
+    # ========================================================
+    # BUILD MODEL INPUT
+    # ========================================================
+
+    def _build_feature_vector(self, recognized_symptoms):
+
+        """
+        Build a DataFrame in the exact internal feature order
+        used during LightGBM training.
+        """
+
+        selected_symptoms = set(recognized_symptoms)
+
+        feature_values = [
+            1 if symptom in selected_symptoms else 0
+            for symptom in self.symptoms
+        ]
+
+        if len(feature_values) != EXPECTED_FEATURES:
+            raise ValueError(
+                "Incorrect input feature vector length."
+            )
+
+        feature_vector = pd.DataFrame(
+            [feature_values],
+            columns=self.model_feature_names
+        )
+
+        return feature_vector
+
+    # ========================================================
+    # LIGHTGBM PREDICTION
+    # ========================================================
+
+    def predict_lightgbm(self, feature_vector):
+
+        """
+        Generate disease scores using the trained
+        multiclass LightGBM Booster.
+        """
+
+        predictions = np.asarray(
+            self.model.predict(feature_vector),
+            dtype=float
+        )
+
+        if predictions.ndim == 1:
+            predictions = predictions.reshape(1, -1)
+
+        if predictions.shape != (1, EXPECTED_CLASSES):
+            raise ValueError(
+                "Unexpected LightGBM output shape: "
+                f"{predictions.shape}. Expected "
+                f"(1, {EXPECTED_CLASSES})."
+            )
+
+        scores = predictions[0]
+
+        if not np.all(np.isfinite(scores)):
+            raise ValueError(
+                "LightGBM produced invalid prediction scores."
+            )
+
+        if np.any(scores < 0):
+            raise ValueError(
+                "LightGBM returned negative scores. "
+                "Verify that the saved model uses a "
+                "multiclass probability objective."
+            )
+
+        top_indices = np.argsort(scores)[::-1][:3]
+
+        top_predictions = [
+            (
+                self.disease_classes[index],
+                float(scores[index] * 100)
+            )
+            for index in top_indices
+        ]
+
+        predicted_disease = top_predictions[0][0]
+        model_score = top_predictions[0][1]
+
+        return (
+            predicted_disease,
+            model_score,
+            top_predictions
         )
 
     # ========================================================
@@ -146,18 +477,15 @@ class HealthMateService:
     def process_symptoms(self, user_symptoms):
 
         # ----------------------------------------------------
-        # Validate input
+        # VALIDATE INPUT
         # ----------------------------------------------------
 
         if not user_symptoms:
+
             raise ValueError(
                 "No symptoms were provided. "
                 "Please enter at least one symptom."
             )
-
-        # ----------------------------------------------------
-        # Remove empty values from input
-        # ----------------------------------------------------
 
         cleaned_user_symptoms = []
 
@@ -171,23 +499,15 @@ class HealthMateService:
             if symptom:
                 cleaned_user_symptoms.append(symptom)
 
-        # ----------------------------------------------------
-        # Validate after cleaning
-        # ----------------------------------------------------
-
         if not cleaned_user_symptoms:
+
             raise ValueError(
-                "No symptoms were provided. "
-                "Please enter at least one valid symptom."
+                "No valid symptoms were provided."
             )
 
         # ----------------------------------------------------
-        # Emergency / red-flag check
+        # EMERGENCY CHECK
         # ----------------------------------------------------
-
-        # This is done before normalization so that a red-flag
-        # symptom can trigger a warning even if it is not one
-        # of the ML model's 230 symptoms.
 
         emergency_warning, emergency_symptoms = (
             self.check_emergency_symptoms(
@@ -205,11 +525,10 @@ class HealthMateService:
             )
 
         else:
-
             emergency_warning_message = None
 
         # ----------------------------------------------------
-        # Normalize symptoms for ML model
+        # NORMALIZE SYMPTOMS
         # ----------------------------------------------------
 
         recognized_symptoms = []
@@ -232,18 +551,15 @@ class HealthMateService:
                 if symptom not in unrecognized_symptoms:
                     unrecognized_symptoms.append(symptom)
 
-        # ----------------------------------------------------
-        # Check whether at least one symptom was recognized
-        # ----------------------------------------------------
-
         if not recognized_symptoms:
+
             raise ValueError(
                 "No recognized symptoms were provided. "
                 "Please enter valid symptoms."
             )
 
         # ----------------------------------------------------
-        # Minimum symptom warning
+        # MINIMUM SYMPTOM WARNING
         # ----------------------------------------------------
 
         symptom_warning = (
@@ -258,35 +574,27 @@ class HealthMateService:
             )
 
         else:
-
             symptom_warning_message = None
 
         # ----------------------------------------------------
-        # Predict disease
+        # BUILD INPUT AND PREDICT
         # ----------------------------------------------------
 
-        (
-            disease,
-            model_score,
-            top_predictions
-        ) = predict_disease(
-            self.model,
-            self.symptoms,
-            self.label_map,
+        feature_vector = self._build_feature_vector(
             recognized_symptoms
         )
 
+        disease, model_score, top_predictions = (
+            self.predict_lightgbm(feature_vector)
+        )
+
         # ----------------------------------------------------
-        # Determine confidence level
+        # CONFIDENCE INFORMATION
         # ----------------------------------------------------
 
         confidence_level = self.get_confidence_level(
             model_score
         )
-
-        # ----------------------------------------------------
-        # Low-confidence warning
-        # ----------------------------------------------------
 
         confidence_warning = (
             model_score < LOW_CONFIDENCE_THRESHOLD
@@ -301,92 +609,64 @@ class HealthMateService:
             )
 
         else:
-
             confidence_warning_message = None
 
         # ----------------------------------------------------
-        # Format top predictions
+        # FORMAT TOP PREDICTIONS
         # ----------------------------------------------------
 
-        top_prediction_data = []
-
-        for prediction_disease, prediction_score in top_predictions:
-
-            top_prediction_data.append(
-                {
-                    "disease": prediction_disease,
-                    "model_score": round(
-                        prediction_score,
-                        2
-                    )
-                }
-            )
+        top_prediction_data = [
+            {
+                "disease": prediction_disease,
+                "model_score": round(prediction_score, 2)
+            }
+            for prediction_disease, prediction_score
+            in top_predictions
+        ]
 
         # ----------------------------------------------------
-        # Get health recommendations
+        # RECOMMENDATIONS
         # ----------------------------------------------------
 
-        recommendations = get_recommendations(
-            disease
-        )
+        recommendations = get_recommendations(disease)
 
         # ----------------------------------------------------
-        # Return complete structured response
+        # API-COMPATIBLE RESPONSE
         # ----------------------------------------------------
 
         return {
 
-            # Prediction
             "predicted_disease": disease,
 
-            "model_score": round(
-                model_score,
-                2
-            ),
+            "model_score": round(model_score, 2),
 
-            # Confidence
             "confidence_level": confidence_level,
-
             "confidence_warning": confidence_warning,
-
             "confidence_warning_message": (
                 confidence_warning_message
             ),
 
-            # Alternative predictions
             "top_predictions": top_prediction_data,
 
-            # Symptoms
             "recognized_symptoms": recognized_symptoms,
-
             "unrecognized_symptoms": unrecognized_symptoms,
 
-            # Minimum symptom warning
             "symptom_warning": symptom_warning,
-
             "symptom_warning_message": (
                 symptom_warning_message
             ),
 
-            # Emergency safety
             "emergency_warning": emergency_warning,
-
             "emergency_warning_message": (
                 emergency_warning_message
             ),
-
             "emergency_symptoms": emergency_symptoms,
 
-            # Health recommendations
             "description": recommendations["description"],
-
             "medications": recommendations["medications"],
-
             "precautions": recommendations["precautions"],
-
             "diet": recommendations["diet"],
-
-            "workout": recommendations["workout"],
+            "workout": recommendations["workout"]
         }
 
 
@@ -396,21 +676,13 @@ class HealthMateService:
 
 if __name__ == "__main__":
 
-    print("=" * 60)
-    print("AI HEALTHMATE SERVICE TEST")
-    print("=" * 60)
+    print("=" * 65)
+    print("AI HEALTHMATE - LIGHTGBM SERVICE TEST")
+    print("=" * 65)
 
     try:
 
-        # ----------------------------------------------------
-        # Create service
-        # ----------------------------------------------------
-
         service = HealthMateService()
-
-        # ----------------------------------------------------
-        # Test symptoms
-        # ----------------------------------------------------
 
         test_symptoms = [
             "fever",
@@ -418,124 +690,48 @@ if __name__ == "__main__":
             "vomiting"
         ]
 
-        # ----------------------------------------------------
-        # Process symptoms
-        # ----------------------------------------------------
+        print("\nTest symptoms:")
+        print(test_symptoms)
 
-        result = service.process_symptoms(
-            test_symptoms
-        )
-
-        # ----------------------------------------------------
-        # Display prediction
-        # ----------------------------------------------------
+        result = service.process_symptoms(test_symptoms)
 
         print("\nPredicted Disease:")
-        print(
-            result["predicted_disease"]
-        )
-
-        # ----------------------------------------------------
-        # Display model score
-        # ----------------------------------------------------
+        print(result["predicted_disease"])
 
         print("\nModel Score:")
-        print(
-            f'{result["model_score"]}%'
-        )
-
-        # ----------------------------------------------------
-        # Display confidence
-        # ----------------------------------------------------
+        print(f'{result["model_score"]}%')
 
         print("\nConfidence Level:")
-        print(
-            result["confidence_level"]
-        )
+        print(result["confidence_level"])
 
-        print("\nConfidence Warning:")
-        print(
-            result["confidence_warning"]
-        )
-
-        print("\nConfidence Warning Message:")
-        print(
-            result["confidence_warning_message"]
-        )
-
-        # ----------------------------------------------------
-        # Display recognized symptoms
-        # ----------------------------------------------------
-
-        print("\nRecognized Symptoms:")
-        print(
-            result["recognized_symptoms"]
-        )
-
-        # ----------------------------------------------------
-        # Display unrecognized symptoms
-        # ----------------------------------------------------
-
-        print("\nUnrecognized Symptoms:")
-        print(
-            result["unrecognized_symptoms"]
-        )
-
-        # ----------------------------------------------------
-        # Display symptom warning
-        # ----------------------------------------------------
-
-        print("\nSymptom Warning:")
-        print(
-            result["symptom_warning"]
-        )
-
-        print("\nSymptom Warning Message:")
-        print(
-            result["symptom_warning_message"]
-        )
-
-        # ----------------------------------------------------
-        # Display emergency warning
-        # ----------------------------------------------------
-
-        print("\nEmergency Warning:")
-        print(
-            result["emergency_warning"]
-        )
-
-        print("\nEmergency Warning Message:")
-        print(
-            result["emergency_warning_message"]
-        )
-
-        print("\nEmergency Symptoms:")
-        print(
-            result["emergency_symptoms"]
-        )
-
-        # ----------------------------------------------------
-        # Display top predictions
-        # ----------------------------------------------------
-
-        print("\nTop Predictions:")
+        print("\nTop 3 Predictions:")
 
         for prediction in result["top_predictions"]:
 
             print(
-                f'  {prediction["disease"]}: '
+                f'{prediction["disease"]}: '
                 f'{prediction["model_score"]}%'
             )
 
-        # ----------------------------------------------------
-        # Test completed
-        # ----------------------------------------------------
+        print("\nRecognized Symptoms:")
+        print(result["recognized_symptoms"])
 
-        print("\n" + "=" * 60)
-        print("SERVICE TEST COMPLETED")
-        print("=" * 60)
+        print("\nUnrecognized Symptoms:")
+        print(result["unrecognized_symptoms"])
+
+        print("\nEmergency Warning:")
+        print(result["emergency_warning"])
+
+        print("\nDescription:")
+        print(result["description"])
+
+        print("\n" + "=" * 65)
+        print("LIGHTGBM SERVICE TEST COMPLETED")
+        print("=" * 65)
 
     except Exception as error:
 
-        print("\nService test failed:")
-        print(error)
+        print("\nLightGBM service test failed:")
+        print(f"{type(error).__name__}: {error}")
+
+        raise

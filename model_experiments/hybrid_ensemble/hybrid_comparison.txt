@@ -1,0 +1,53 @@
+AI HEALTHMATE - HYBRID COMPARISON
+==================================================
+
+VALIDATION RESULTS
+
+DNN
+  accuracy: 0.8867
+  macro_precision: 0.8904
+  macro_recall: 0.8883
+  macro_f1: 0.8870
+  weighted_f1: 0.8880
+
+DNN + MLP
+  accuracy: 0.8891
+  macro_precision: 0.8951
+  macro_recall: 0.8899
+  macro_f1: 0.8891
+  weighted_f1: 0.8899
+
+DNN + XGBoost
+  accuracy: 0.8814
+  macro_precision: 0.8843
+  macro_recall: 0.8822
+  macro_f1: 0.8818
+  weighted_f1: 0.8826
+
+DNN + MLP + XGBoost
+  accuracy: 0.8853
+  macro_precision: 0.8893
+  macro_recall: 0.8859
+  macro_f1: 0.8855
+  weighted_f1: 0.8863
+
+Best validation configuration: DNN + MLP
+
+PRELIMINARY TEST RESULTS
+
+DNN + MLP
+  accuracy: 0.8925
+  macro_precision: 0.8972
+  macro_recall: 0.8938
+  macro_f1: 0.8923
+  weighted_f1: 0.8932
+
+DNN
+  accuracy: 0.8917
+  macro_precision: 0.8940
+  macro_recall: 0.8940
+  macro_f1: 0.8918
+  weighted_f1: 0.8927
+
+Note: Existing test metrics are preliminary.
+Elapsed time: 16.95 seconds

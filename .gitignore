@@ -1,18 +1,19 @@
+
 # ============================================================
 # Python
 # ============================================================
 
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *.pyo
+.pytest_cache/
+.ipynb_checkpoints/
 
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
-
-# Jupyter
-.ipynb_checkpoints/
 
 # IDE
 .vscode/
@@ -27,49 +28,57 @@ env/
 dist/
 build/
 
-# Logs
+# Logs and temporary files
 *.log
-
+*.tmp
 
 # ============================================================
 # Machine Learning Models
 # ============================================================
 
+*.keras
+*.h5
 *.pkl
 *.joblib
-
+*.cbm
 
 # ============================================================
-# Original AI HealthMate Dataset
+# Generated NumPy Arrays
+# ============================================================
+
+*.npy
+
+# ============================================================
+# Original project generated data
 # ============================================================
 
 data/raw/*
 data/processed/*
 
-
 # ============================================================
-# Federated Learning - Generated Hospital Data
+# Federated Learning Generated Data
 # ============================================================
 
 federated_learning/data/*
 federated_learning/prepared_data/*.csv
-
-
-# ============================================================
-# Federated Learning - Trained Model Files
-# ============================================================
-
-federated_learning/local_models/*.keras
-federated_learning/global_models/*.keras
-federated_learning/global_models/round_models/*.keras
-
+federated_learning/local_models/
+federated_learning/global_models/
 
 # ============================================================
-# Federated Learning - Python Cache
+# Experiment-generated datasets
 # ============================================================
 
-federated_learning/models/__pycache__/
+hfl_model_comparison/data/*.csv
+hfl_model_comparison/fair_federated_data/
 
+# ============================================================
+# Generated experiment models
+# ============================================================
+
+dataset_replacement_experiment/models/
+hfl_model_comparison/models/
+hfl_model_comparison/fedprox/models/
+hfl_model_comparison/federated_lightgbm/local_models/
 
 # ============================================================
 # Node / Next.js
@@ -79,15 +88,12 @@ node_modules/
 .next/
 out/
 
-
 # ============================================================
 # Testing
 # ============================================================
 
-.pytest_cache/
 .coverage
 htmlcov/
-
 
 # ============================================================
 # Operating System

@@ -1,0 +1,22 @@
+{
+    "model": "LogisticRegression",
+    "benchmark": "clean_412_class_group_split",
+    "records": 153755,
+    "training_records": 123004,
+    "testing_records": 30751,
+    "features": 377,
+    "classes": 412,
+    "accuracy_percent": 86.95001788559722,
+    "macro_precision": 0.8454875033895921,
+    "macro_recall": 0.7295616379738904,
+    "macro_f1": 0.7578289667253377,
+    "weighted_f1": 0.8598424054832312,
+    "balanced_accuracy": 0.7295616379738904,
+    "training_time_seconds": 213.6433524000022,
+    "prediction_time_seconds": 0.1282839999985299,
+    "model_size_mb": 1.4412202835083008,
+    "epochs": 10,
+    "alpha": 0.0001,
+    "random_seed": 42,
+    "implementation": "SGDClassifier with log_loss"
+}

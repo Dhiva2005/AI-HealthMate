@@ -1,0 +1,13 @@
+{
+    "source_dataset": "data\\new_disease_dataset.csv",
+    "original_records": 246945,
+    "records_after_exact_duplicate_removal": 189647,
+    "initial_eligible_classes": 483,
+    "initial_eligible_records": 187162,
+    "conflicting_patterns_removed": 12358,
+    "final_eligible_classes": 412,
+    "final_records": 153755,
+    "symptom_features": 377,
+    "minimum_unique_patterns_per_disease": 40,
+    "random_state": 42
+}

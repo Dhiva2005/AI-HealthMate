@@ -1,0 +1,14 @@
+{
+    "method": "Federated LightGBM Probability Ensemble",
+    "accuracy": 0.9268394213757936,
+    "macro_precision": 0.9267689562412751,
+    "macro_recall": 0.9275890312324987,
+    "macro_f1": 0.9266901625289924,
+    "weighted_f1": 0.9271243487436229,
+    "total_local_training_time_seconds": 139.4701669216156,
+    "hospital_training_times_seconds": [
+        74.48892736434937,
+        32.514516830444336,
+        32.4667227268219
+    ]
+}

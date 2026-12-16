@@ -1,0 +1,36 @@
+
+AI HealthMate - Corrected Conflicting Disease Pair Analysis
+===========================================================
+Total records: 96,088
+Unique symptom patterns: 91,210
+Conflicting patterns: 4,046
+Distinct disease pairs found: 630
+
+Top 20 disease pairs:
+                 disease_1                                    disease_2  shared_pattern_count  records_for_disease_1  records_for_disease_2
+infectious gastroenteritis                noninfectious gastroenteritis                   268                    268                    268
+      personality disorder                                schizophrenia                   167                    167                    167
+skin pigmentation disorder                                   skin polyp                   167                    167                    167
+                  cystitis           temporary or benign blood in urine                   135                    135                    135
+          acute bronchitis chronic obstructive pulmonary disease (copd)                   125                    125                    125
+        acute bronchospasm                                    pneumonia                   115                    115                    115
+ degenerative disc disease                              spinal stenosis                   113                    113                    113
+             cholecystitis                                    gallstone                   112                    112                    112
+           marijuana abuse                         personality disorder                   112                    112                    112
+ degenerative disc disease                                  spondylosis                   111                    111                    111
+           spinal stenosis                                  spondylosis                    88                     88                     88
+ degenerative disc disease                               herniated disk                    84                     84                     84
+                    asthma chronic obstructive pulmonary disease (copd)                    77                     77                     77
+      spontaneous abortion                                 vaginal cyst                    77                     77                     77
+                 psoriasis                   skin pigmentation disorder                    76                     76                     76
+      threatened pregnancy                                 vaginal cyst                    72                     72                     72
+            herniated disk                              spinal stenosis                    65                     65                     65
+         actinic keratosis                   skin pigmentation disorder                    63                     63                     63
+                    eczema                                   skin polyp                    61                     61                     61
+           acute sinusitis                                nose disorder                    60                     60                     60
+
+Output:
+C:\Users\dhiva\Desktop\AI HealthMate\AI_HealthMate_Data_Tuning\results\most_common_conflicting_disease_pairs_v2.csv
+
+The report measures shared symptom patterns, not clinical equivalence.
+The original dataset was not modified.

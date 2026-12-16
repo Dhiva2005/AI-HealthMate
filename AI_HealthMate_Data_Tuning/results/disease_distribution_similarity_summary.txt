@@ -1,0 +1,28 @@
+
+AI HealthMate - Disease Distribution and Similarity
+===================================================
+Dataset records: 96,088
+Symptom features: 230
+Disease classes: 100
+
+Minimum records per disease:
+803 (gum disease)
+
+Maximum records per disease:
+1219 (cystitis)
+
+Mean records per disease: 960.88
+Standard deviation: 190.63
+Maximum/minimum class ratio: 1.5181
+
+Similarity method:
+Each disease is represented by average symptom presence rates.
+Cosine similarity compares these profiles. High similarity indicates
+similar patterns in this dataset, not clinical equivalence.
+
+Generated files:
+- disease_distribution.csv
+- disease_symptom_prevalence_profiles.csv
+- disease_profile_similarity_top_pairs.csv
+
+No source data or model files were modified.

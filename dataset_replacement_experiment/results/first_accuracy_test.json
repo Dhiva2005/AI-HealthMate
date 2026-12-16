@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.417367685451333,
+  "macro_f1": 0.4261211354835666,
+  "weighted_f1": 0.49177400309361674,
+  "balanced_accuracy": 0.48066577035970476,
+  "features": 377,
+  "disease_classes": 727,
+  "training_rows": 151680,
+  "testing_rows": 37921,
+  "model": "RandomForest: 30 trees, max_depth=20",
+  "note": "Preliminary random split; duplicate symptom patterns may cross splits."
+}

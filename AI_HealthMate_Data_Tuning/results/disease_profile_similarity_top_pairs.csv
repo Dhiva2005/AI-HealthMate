@@ -1,0 +1,501 @@
+disease_1,disease_2,cosine_similarity
+infectious gastroenteritis,noninfectious gastroenteritis,0.920276
+skin pigmentation disorder,skin polyp,0.912055
+personality disorder,schizophrenia,0.906984
+cholecystitis,gallstone,0.874271
+acute bronchitis,chronic obstructive pulmonary disease (copd),0.87342
+acute bronchospasm,pneumonia,0.871793
+degenerative disc disease,spinal stenosis,0.867314
+degenerative disc disease,spondylosis,0.86689
+marijuana abuse,personality disorder,0.86665
+cystitis,temporary or benign blood in urine,0.836275
+spinal stenosis,spondylosis,0.831473
+spontaneous abortion,vaginal cyst,0.827896
+degenerative disc disease,herniated disk,0.824067
+asthma,chronic obstructive pulmonary disease (copd),0.823491
+psoriasis,skin pigmentation disorder,0.820607
+depression,personality disorder,0.800615
+actinic keratosis,psoriasis,0.800392
+actinic keratosis,skin pigmentation disorder,0.792703
+actinic keratosis,skin polyp,0.791704
+acute bronchospasm,chronic obstructive pulmonary disease (copd),0.791
+herniated disk,spondylosis,0.790542
+herniated disk,spinal stenosis,0.78972
+fungal infection of the hair,psoriasis,0.787192
+acute bronchitis,asthma,0.785336
+spontaneous abortion,threatened pregnancy,0.784678
+eczema,skin pigmentation disorder,0.783757
+threatened pregnancy,vaginal cyst,0.782516
+eczema,skin polyp,0.781185
+acute sinusitis,nose disorder,0.780673
+fungal infection of the hair,skin pigmentation disorder,0.778159
+acute bronchospasm,asthma,0.773135
+fungal infection of the hair,skin polyp,0.771813
+appendicitis,diverticulitis,0.766121
+contact dermatitis,eczema,0.765468
+depression,marijuana abuse,0.765001
+acute pancreatitis,gallstone,0.763554
+acute bronchitis,acute bronchospasm,0.76303
+marijuana abuse,schizophrenia,0.758321
+actinic keratosis,fungal infection of the hair,0.755673
+acute pancreatitis,cholecystitis,0.752156
+eczema,fungal infection of the hair,0.74903
+acute bronchitis,pneumonia,0.747856
+idiopathic excessive menstruation,idiopathic irregular menstrual cycle,0.74439
+hemorrhoids,rectal disorder,0.741163
+acute bronchospasm,croup,0.734727
+psoriasis,skin polyp,0.734314
+idiopathic excessive menstruation,idiopathic painful menstruation,0.730296
+contact dermatitis,skin polyp,0.728955
+idiopathic irregular menstrual cycle,idiopathic painful menstruation,0.721454
+depression,schizophrenia,0.706282
+pelvic inflammatory disease,vulvodynia,0.706101
+cystitis,urinary tract infection,0.706006
+actinic keratosis,contact dermatitis,0.705427
+acute bronchiolitis,croup,0.704215
+common cold,strep throat,0.704107
+croup,pneumonia,0.702137
+acute bronchiolitis,acute bronchospasm,0.70213
+chronic obstructive pulmonary disease (copd),pneumonia,0.699293
+contact dermatitis,skin pigmentation disorder,0.697663
+anxiety,panic disorder,0.695491
+common cold,pneumonia,0.695351
+gallstone,hiatal hernia,0.690249
+conjunctivitis due to allergy,cornea infection,0.679401
+brachial neuritis,spinal stenosis,0.678527
+asthma,pneumonia,0.678509
+actinic keratosis,eczema,0.675509
+complex regional pain syndrome,spondylosis,0.672691
+complex regional pain syndrome,peripheral nerve disorder,0.672686
+complex regional pain syndrome,spinal stenosis,0.670656
+acute bronchiolitis,pneumonia,0.668065
+contact dermatitis,fungal infection of the hair,0.667976
+diverticulitis,noninfectious gastroenteritis,0.665157
+diverticulitis,infectious gastroenteritis,0.664789
+problem during pregnancy,threatened pregnancy,0.660481
+sebaceous cyst,skin polyp,0.652766
+croup,otitis media,0.651203
+contact dermatitis,psoriasis,0.64688
+sebaceous cyst,skin pigmentation disorder,0.645414
+brachial neuritis,herniated disk,0.63909
+temporary or benign blood in urine,urinary tract infection,0.632821
+brachial neuritis,degenerative disc disease,0.632674
+common cold,otitis media,0.632145
+complex regional pain syndrome,herniated disk,0.627907
+heart failure,hypertensive heart disease,0.627359
+common cold,croup,0.625899
+acute bronchospasm,common cold,0.625594
+angina,sinus bradycardia,0.624008
+eczema,psoriasis,0.621392
+appendicitis,infectious gastroenteritis,0.619794
+herniated disk,peripheral nerve disorder,0.61979
+appendicitis,noninfectious gastroenteritis,0.619259
+chronic obstructive pulmonary disease (copd),croup,0.618862
+idiopathic painful menstruation,vaginal cyst,0.61765
+problem during pregnancy,vulvodynia,0.617251
+carpal tunnel syndrome,injury to the arm,0.61667
+multiple sclerosis,peripheral nerve disorder,0.616103
+pneumonia,sepsis,0.61566
+acute bronchitis,croup,0.614001
+problem during pregnancy,vaginal cyst,0.612845
+problem during pregnancy,spontaneous abortion,0.612038
+otitis externa (swimmer's ear),otitis media,0.611812
+ear drum damage,otitis externa (swimmer's ear),0.611764
+cornea infection,macular degeneration,0.609412
+gastrointestinal hemorrhage,hyperemesis gravidarum,0.60731
+chronic back pain,degenerative disc disease,0.605154
+brachial neuritis,complex regional pain syndrome,0.603633
+dental caries,gum disease,0.603272
+brachial neuritis,spondylosis,0.60251
+acute bronchitis,common cold,0.60207
+conjunctivitis,conjunctivitis due to allergy,0.600792
+vaginitis,vulvodynia,0.60053
+chronic constipation,diverticulitis,0.599878
+acute bronchiolitis,asthma,0.597864
+esophagitis,hiatal hernia,0.597584
+brachial neuritis,sprain or strain,0.597501
+complex regional pain syndrome,degenerative disc disease,0.597362
+ear drum damage,otitis media,0.59736
+acute pancreatitis,appendicitis,0.59726
+appendicitis,cholecystitis,0.596522
+sickle cell crisis,spondylosis,0.595482
+complex regional pain syndrome,sprain or strain,0.59518
+chronic back pain,spondylosis,0.594543
+gout,injury to the leg,0.594537
+angina,heart attack,0.594418
+chronic back pain,spinal stenosis,0.593631
+common cold,nose disorder,0.593584
+esophagitis,gallstone,0.588754
+acute pancreatitis,diverticulitis,0.585912
+acute bronchitis,nose disorder,0.584981
+acute bronchiolitis,acute bronchitis,0.584382
+spondylosis,sprain or strain,0.583225
+spinal stenosis,sprain or strain,0.582524
+vaginal cyst,vulvodynia,0.581192
+arthritis of the hip,spondylosis,0.581146
+cholecystitis,hiatal hernia,0.574011
+brachial neuritis,carpal tunnel syndrome,0.573027
+acute bronchospasm,otitis media,0.568929
+idiopathic painful menstruation,threatened pregnancy,0.559226
+pain after an operation,sickle cell crisis,0.558753
+psoriasis,sebaceous cyst,0.556694
+conjunctivitis,seasonal allergies (hay fever),0.548519
+heart attack,sinus bradycardia,0.546645
+acute sinusitis,otitis media,0.542532
+acute sinusitis,chronic obstructive pulmonary disease (copd),0.542515
+acute sinusitis,seasonal allergies (hay fever),0.542132
+eustachian tube dysfunction (ear disorder),otitis externa (swimmer's ear),0.54137
+asthma,croup,0.54083
+acute sinusitis,common cold,0.540278
+pelvic inflammatory disease,threatened pregnancy,0.539313
+pelvic inflammatory disease,urinary tract infection,0.538653
+threatened pregnancy,vulvodynia,0.536571
+pelvic inflammatory disease,problem during pregnancy,0.536516
+herniated disk,sprain or strain,0.535966
+acute bronchitis,acute sinusitis,0.535261
+otitis media,pneumonia,0.535114
+idiopathic irregular menstrual cycle,vaginal cyst,0.53478
+actinic keratosis,sebaceous cyst,0.534648
+acute bronchiolitis,sepsis,0.532625
+otitis media,strep throat,0.532194
+acute bronchospasm,esophagitis,0.531188
+acute bronchiolitis,otitis media,0.530957
+degenerative disc disease,sprain or strain,0.529735
+conjunctivitis due to allergy,seasonal allergies (hay fever),0.527723
+idiopathic irregular menstrual cycle,spontaneous abortion,0.526875
+chronic constipation,rectal disorder,0.526817
+allergy,contact dermatitis,0.521775
+chronic back pain,herniated disk,0.521126
+pelvic inflammatory disease,vaginitis,0.521105
+ear drum damage,eustachian tube dysfunction (ear disorder),0.520808
+idiopathic excessive menstruation,vaginal cyst,0.520746
+chronic constipation,gastrointestinal hemorrhage,0.520384
+common cold,seasonal allergies (hay fever),0.519483
+pain after an operation,problem during pregnancy,0.519408
+appendicitis,gallstone,0.518798
+hyperemesis gravidarum,noninfectious gastroenteritis,0.518328
+injury to the trunk,spinal stenosis,0.517281
+chronic constipation,hemorrhoids,0.517086
+chronic obstructive pulmonary disease (copd),common cold,0.516965
+acute bronchiolitis,common cold,0.516733
+vaginal cyst,vaginitis,0.516536
+injury to the trunk,sprain or strain,0.515975
+cornea infection,stye,0.515944
+hyperemesis gravidarum,infectious gastroenteritis,0.515728
+gastrointestinal hemorrhage,noninfectious gastroenteritis,0.514351
+hyperemesis gravidarum,problem during pregnancy,0.514267
+gallstone,pain after an operation,0.513547
+allergy,eczema,0.511477
+acute bronchiolitis,chronic obstructive pulmonary disease (copd),0.51128
+cholecystitis,pain after an operation,0.510498
+fungal infection of the hair,sebaceous cyst,0.509978
+acute bronchiolitis,diaper rash,0.508986
+conjunctivitis due to allergy,stye,0.508891
+nose disorder,otitis media,0.507917
+chronic constipation,noninfectious gastroenteritis,0.506617
+diverticulitis,gallstone,0.50622
+idiopathic painful menstruation,spontaneous abortion,0.506158
+acute bronchospasm,nose disorder,0.505846
+developmental disability,marijuana abuse,0.504305
+nose disorder,seasonal allergies (hay fever),0.503934
+cholecystitis,diverticulitis,0.50353
+acute pancreatitis,pain after an operation,0.503485
+peripheral nerve disorder,spinal stenosis,0.503211
+pneumonia,strep throat,0.502677
+arthritis of the hip,chronic back pain,0.502663
+acute pancreatitis,esophagitis,0.502193
+arthritis of the hip,degenerative disc disease,0.501896
+diverticulitis,liver disease,0.501685
+arthritis of the hip,sickle cell crisis,0.500876
+cholecystitis,esophagitis,0.499021
+arthritis of the hip,spinal stenosis,0.498345
+spontaneous abortion,vulvodynia,0.498131
+cystitis,pelvic inflammatory disease,0.497358
+nose disorder,strep throat,0.496842
+cystitis,vulvodynia,0.495714
+acute pancreatitis,hiatal hernia,0.495388
+nose disorder,pneumonia,0.494789
+idiopathic irregular menstrual cycle,threatened pregnancy,0.485728
+acute bronchospasm,sepsis,0.48053
+acute sinusitis,conjunctivitis,0.475282
+idiopathic excessive menstruation,threatened pregnancy,0.471473
+contact dermatitis,sebaceous cyst,0.471296
+conjunctivitis,croup,0.470557
+acute sinusitis,croup,0.470193
+degenerative disc disease,injury to the trunk,0.467998
+croup,diaper rash,0.463441
+herniated disk,sickle cell crisis,0.460448
+chronic back pain,pain after an operation,0.460091
+acute sinusitis,asthma,0.458482
+appendicitis,pelvic inflammatory disease,0.458264
+developmental disability,personality disorder,0.456792
+gallstone,pelvic inflammatory disease,0.456305
+idiopathic painful menstruation,vaginitis,0.455053
+acute bronchospasm,heart failure,0.454841
+eustachian tube dysfunction (ear disorder),otitis media,0.454766
+carpal tunnel syndrome,herniated disk,0.453777
+cholecystitis,pelvic inflammatory disease,0.453692
+acute sinusitis,otitis externa (swimmer's ear),0.453618
+acute kidney injury,drug reaction,0.45333
+chronic constipation,pelvic inflammatory disease,0.453208
+chronic obstructive pulmonary disease (copd),conjunctivitis,0.452867
+croup,strep throat,0.452863
+panic disorder,sinus bradycardia,0.452615
+acute bronchitis,conjunctivitis,0.452579
+pain after an operation,spinal stenosis,0.452402
+acute pancreatitis,pelvic inflammatory disease,0.451314
+acute bronchospasm,conjunctivitis,0.450984
+acute bronchospasm,acute sinusitis,0.450967
+asthma,heart failure,0.450235
+pain after an operation,sprain or strain,0.450219
+cholecystitis,sickle cell crisis,0.450155
+gallstone,sickle cell crisis,0.449942
+acute bronchospasm,strep throat,0.449849
+conjunctivitis,otitis media,0.4496
+diverticulitis,pelvic inflammatory disease,0.449323
+hypertensive heart disease,sinus bradycardia,0.448762
+pelvic inflammatory disease,spontaneous abortion,0.448321
+anxiety,schizophrenia,0.447796
+common cold,conjunctivitis,0.447099
+idiopathic painful menstruation,vulvodynia,0.446778
+diaper rash,otitis media,0.446354
+heart failure,pneumonia,0.446035
+acute pancreatitis,sickle cell crisis,0.445915
+acute sinusitis,pneumonia,0.44474
+conjunctivitis,pneumonia,0.4447
+common cold,infectious gastroenteritis,0.44438
+allergy,drug reaction,0.443826
+heart failure,sinus bradycardia,0.44374
+brachial neuritis,injury to the trunk,0.442205
+hiatal hernia,hyperemesis gravidarum,0.441307
+asthma,common cold,0.440031
+injury to the trunk,pain after an operation,0.437821
+gout,pyogenic skin infection,0.437816
+croup,nose disorder,0.437808
+chronic obstructive pulmonary disease (copd),esophagitis,0.437612
+pelvic inflammatory disease,temporary or benign blood in urine,0.436884
+concussion,pain after an operation,0.436829
+appendicitis,chronic constipation,0.436587
+injury to the trunk,spondylosis,0.43603
+conjunctivitis,nose disorder,0.435651
+idiopathic excessive menstruation,spontaneous abortion,0.435587
+esophagitis,heart attack,0.435511
+acute sinusitis,strep throat,0.435195
+acute kidney injury,hyperemesis gravidarum,0.435136
+appendicitis,hyperemesis gravidarum,0.433658
+pain after an operation,urinary tract infection,0.432754
+otitis media,seasonal allergies (hay fever),0.432738
+chronic obstructive pulmonary disease (copd),otitis media,0.432463
+urinary tract infection,vulvodynia,0.432354
+acute pancreatitis,hyperemesis gravidarum,0.431985
+acute bronchitis,otitis media,0.431955
+conjunctivitis,cornea infection,0.430921
+appendicitis,urinary tract infection,0.430484
+diverticulitis,rectal disorder,0.430126
+developmental disability,schizophrenia,0.430076
+diverticulitis,hyperemesis gravidarum,0.430057
+asthma,nose disorder,0.429638
+gallstone,vulvodynia,0.429444
+gallstone,liver disease,0.42939
+acute pancreatitis,noninfectious gastroenteritis,0.429255
+diaper rash,strep throat,0.429205
+complex regional pain syndrome,sickle cell crisis,0.429096
+nose disorder,otitis externa (swimmer's ear),0.428958
+pain after an operation,pelvic inflammatory disease,0.428611
+acute kidney injury,gastrointestinal hemorrhage,0.428529
+infectious gastroenteritis,sepsis,0.428057
+sickle cell crisis,spinal stenosis,0.427923
+sepsis,strep throat,0.427918
+degenerative disc disease,sickle cell crisis,0.427771
+sickle cell crisis,sprain or strain,0.427731
+appendicitis,pain after an operation,0.427595
+carpal tunnel syndrome,complex regional pain syndrome,0.427413
+acute bronchiolitis,strep throat,0.427356
+angina,panic disorder,0.426631
+acute pancreatitis,infectious gastroenteritis,0.426466
+acute bronchitis,seasonal allergies (hay fever),0.426229
+noninfectious gastroenteritis,sepsis,0.426191
+noninfectious gastroenteritis,rectal disorder,0.426162
+chronic back pain,complex regional pain syndrome,0.426002
+gastrointestinal hemorrhage,hemorrhoids,0.425873
+infectious gastroenteritis,strep throat,0.425679
+diverticulitis,pain after an operation,0.425669
+acute kidney injury,liver disease,0.424801
+gastrointestinal hemorrhage,rectal disorder,0.424746
+diverticulitis,gastrointestinal hemorrhage,0.424568
+appendicitis,esophagitis,0.424454
+pelvic inflammatory disease,vaginal cyst,0.424394
+appendicitis,vulvodynia,0.424291
+acute kidney injury,cholecystitis,0.424272
+pain after an operation,vulvodynia,0.42424
+bursitis,injury to the arm,0.42411
+angina,anxiety,0.424105
+gastrointestinal hemorrhage,infectious gastroenteritis,0.423895
+anxiety,sinus bradycardia,0.423289
+appendicitis,liver disease,0.423032
+benign prostatic hyperplasia (bph),cystitis,0.422932
+cholecystitis,vulvodynia,0.422759
+acute kidney injury,esophagitis,0.4225
+acute bronchitis,strep throat,0.422442
+seasonal allergies (hay fever),strep throat,0.421781
+degenerative disc disease,peripheral nerve disorder,0.421756
+conjunctivitis due to allergy,macular degeneration,0.421483
+noninfectious gastroenteritis,strep throat,0.421464
+cystitis,vaginitis,0.420964
+anxiety,personality disorder,0.420246
+gastrointestinal hemorrhage,liver disease,0.420044
+chronic constipation,infectious gastroenteritis,0.419911
+esophagitis,pneumonia,0.419721
+eczema,sebaceous cyst,0.419679
+chronic obstructive pulmonary disease (copd),nose disorder,0.419586
+acute pancreatitis,liver disease,0.419471
+diverticulitis,urinary tract infection,0.41932
+gout,sprain or strain,0.418784
+diverticulitis,vulvodynia,0.418194
+peripheral nerve disorder,spondylosis,0.417797
+acute pancreatitis,vulvodynia,0.417072
+acute bronchiolitis,nose disorder,0.415653
+diverticulitis,esophagitis,0.414158
+esophagitis,liver disease,0.413917
+arthritis of the hip,complex regional pain syndrome,0.410956
+gout,injury to the arm,0.409793
+bursitis,spondylosis,0.409462
+benign prostatic hyperplasia (bph),temporary or benign blood in urine,0.405114
+acute kidney injury,chronic constipation,0.397571
+pelvic inflammatory disease,sickle cell crisis,0.390331
+panic disorder,schizophrenia,0.389233
+chronic obstructive pulmonary disease (copd),heart failure,0.386884
+idiopathic irregular menstrual cycle,problem during pregnancy,0.385162
+heart failure,sepsis,0.384913
+herniated disk,pain after an operation,0.378358
+croup,sepsis,0.375923
+degenerative disc disease,pain after an operation,0.373769
+allergy,psoriasis,0.373235
+threatened pregnancy,vaginitis,0.372682
+complex regional pain syndrome,pain after an operation,0.372567
+acute kidney injury,sepsis,0.371534
+hyperemesis gravidarum,pelvic inflammatory disease,0.37129
+common cold,sepsis,0.37104
+psoriasis,pyogenic skin infection,0.370151
+acute bronchospasm,diaper rash,0.369328
+drug reaction,hyperemesis gravidarum,0.368414
+asthma,sepsis,0.367825
+pain after an operation,spondylosis,0.367567
+concussion,drug reaction,0.367467
+idiopathic painful menstruation,problem during pregnancy,0.366372
+problem during pregnancy,vaginitis,0.365329
+allergy,stye,0.365298
+appendicitis,sepsis,0.363786
+noninfectious gastroenteritis,pelvic inflammatory disease,0.363785
+idiopathic painful menstruation,pelvic inflammatory disease,0.363525
+panic disorder,personality disorder,0.3631
+infectious gastroenteritis,pelvic inflammatory disease,0.363058
+eustachian tube dysfunction (ear disorder),seasonal allergies (hay fever),0.362622
+chronic constipation,urinary tract infection,0.362062
+injury to the leg,pyogenic skin infection,0.361107
+acute bronchitis,sepsis,0.360806
+depression,panic disorder,0.360508
+acute bronchiolitis,heart failure,0.360459
+acute bronchitis,heart failure,0.35924
+herniated disk,injury to the trunk,0.359237
+common cold,noninfectious gastroenteritis,0.35906
+croup,seasonal allergies (hay fever),0.358775
+hiatal hernia,pelvic inflammatory disease,0.358707
+idiopathic irregular menstrual cycle,vulvodynia,0.358495
+liver disease,rectal disorder,0.357362
+esophagitis,sickle cell crisis,0.357347
+brachial neuritis,pain after an operation,0.357276
+cystitis,threatened pregnancy,0.356935
+hypoglycemia,multiple sclerosis,0.356413
+allergy,pyogenic skin infection,0.356142
+temporary or benign blood in urine,vaginitis,0.356063
+esophagitis,sepsis,0.355334
+common cold,otitis externa (swimmer's ear),0.35524
+esophagitis,pelvic inflammatory disease,0.355059
+esophagitis,heart failure,0.355013
+brachial neuritis,injury to the arm,0.354757
+bursitis,herniated disk,0.354378
+complex regional pain syndrome,multiple sclerosis,0.354315
+chronic back pain,injury to the trunk,0.353371
+asthma,conjunctivitis,0.353086
+heart attack,hypertensive heart disease,0.352931
+contact dermatitis,drug reaction,0.352649
+conjunctivitis,stye,0.352345
+asthma,seasonal allergies (hay fever),0.351939
+angina,hypertensive heart disease,0.35186
+cystitis,problem during pregnancy,0.351824
+asthma,otitis media,0.351437
+brachial neuritis,chronic back pain,0.350818
+bursitis,degenerative disc disease,0.35026
+temporary or benign blood in urine,vulvodynia,0.350001
+conjunctivitis,strep throat,0.349811
+depression,developmental disability,0.349065
+carpal tunnel syndrome,degenerative disc disease,0.34879
+cholecystitis,hyperemesis gravidarum,0.347767
+gallstone,urinary tract infection,0.347427
+problem during pregnancy,urinary tract infection,0.347075
+chronic constipation,problem during pregnancy,0.346844
+gallstone,hyperemesis gravidarum,0.346575
+angina,heart failure,0.346356
+noninfectious gastroenteritis,pain after an operation,0.346291
+acute kidney injury,pain after an operation,0.346065
+acute kidney injury,pneumonia,0.345712
+hyperemesis gravidarum,spontaneous abortion,0.345471
+chronic constipation,hyperemesis gravidarum,0.345392
+cholecystitis,urinary tract infection,0.345352
+common cold,diaper rash,0.34521
+hyperemesis gravidarum,pain after an operation,0.345132
+concussion,problem during pregnancy,0.345077
+hyperemesis gravidarum,vulvodynia,0.344803
+bursitis,sickle cell crisis,0.344802
+infectious gastroenteritis,pain after an operation,0.344798
+chronic constipation,pain after an operation,0.344741
+gallstone,problem during pregnancy,0.344393
+contact dermatitis,pyogenic skin infection,0.344283
+appendicitis,problem during pregnancy,0.344125
+diverticulitis,problem during pregnancy,0.344034
+concussion,injury to the trunk,0.344026
+carpal tunnel syndrome,spondylosis,0.344011
+hypertensive heart disease,panic disorder,0.343925
+drug reaction,eczema,0.343807
+diaper rash,pneumonia,0.343663
+actinic keratosis,allergy,0.343558
+cholecystitis,problem during pregnancy,0.343506
+carpal tunnel syndrome,peripheral nerve disorder,0.343485
+brachial neuritis,peripheral nerve disorder,0.343423
+eczema,pyogenic skin infection,0.343265
+carpal tunnel syndrome,spinal stenosis,0.343189
+diverticulitis,sepsis,0.343152
+acute kidney injury,acute pancreatitis,0.343068
+anxiety,hypertensive heart disease,0.342851
+acute kidney injury,gallstone,0.342461
+acute bronchiolitis,conjunctivitis,0.342393
+croup,esophagitis,0.342312
+cholecystitis,noninfectious gastroenteritis,0.34224
+idiopathic irregular menstrual cycle,pelvic inflammatory disease,0.342046
+cholecystitis,chronic constipation,0.342042
+acute bronchospasm,hypertensive heart disease,0.342003
+acute pancreatitis,chronic constipation,0.341939
+fungal infection of the hair,pyogenic skin infection,0.341887
+chronic obstructive pulmonary disease (copd),seasonal allergies (hay fever),0.341872
+carpal tunnel syndrome,sprain or strain,0.341848
+chronic back pain,sickle cell crisis,0.341516
+acute bronchiolitis,acute sinusitis,0.341454
+cholecystitis,infectious gastroenteritis,0.3412
+otitis externa (swimmer's ear),strep throat,0.34116
+gallstone,noninfectious gastroenteritis,0.340747
+liver disease,noninfectious gastroenteritis,0.340743
+appendicitis,hiatal hernia,0.340741
+allergy,fungal infection of the hair,0.340289
+chronic constipation,gallstone,0.340267
+spontaneous abortion,vaginitis,0.340025
+hypoglycemia,sinus bradycardia,0.339983
+hyperemesis gravidarum,liver disease,0.339982
+hiatal hernia,liver disease,0.3399
+cholecystitis,liver disease,0.33989
+gallstone,infectious gastroenteritis,0.339861
+allergy,skin pigmentation disorder,0.339636
+concussion,hyperemesis gravidarum,0.339546
+peripheral nerve disorder,sprain or strain,0.339531
+arthritis of the hip,herniated disk,0.339499
+acute pancreatitis,urinary tract infection,0.339389

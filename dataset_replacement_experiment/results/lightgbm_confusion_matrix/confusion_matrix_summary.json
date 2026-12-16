@@ -1,0 +1,11 @@
+{
+    "model": "LightGBM",
+    "number_of_classes": 412,
+    "number_of_test_samples": 30751,
+    "accuracy_percent": 94.3774,
+    "confusion_matrix_shape": [
+        412,
+        412
+    ],
+    "model_path": "C:\\Users\\dhiva\\Desktop\\AI HealthMate\\dataset_replacement_experiment\\models\\lightgbm\\lightgbm_412_classes.txt"
+}

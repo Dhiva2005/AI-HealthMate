@@ -1,0 +1,631 @@
+disease_1,disease_2,shared_pattern_count,records_for_disease_1,records_for_disease_2
+infectious gastroenteritis,noninfectious gastroenteritis,268,268,268
+personality disorder,schizophrenia,167,167,167
+skin pigmentation disorder,skin polyp,167,167,167
+cystitis,temporary or benign blood in urine,135,135,135
+acute bronchitis,chronic obstructive pulmonary disease (copd),125,125,125
+acute bronchospasm,pneumonia,115,115,115
+degenerative disc disease,spinal stenosis,113,113,113
+cholecystitis,gallstone,112,112,112
+marijuana abuse,personality disorder,112,112,112
+degenerative disc disease,spondylosis,111,111,111
+spinal stenosis,spondylosis,88,88,88
+degenerative disc disease,herniated disk,84,84,84
+asthma,chronic obstructive pulmonary disease (copd),77,77,77
+spontaneous abortion,vaginal cyst,77,77,77
+psoriasis,skin pigmentation disorder,76,76,76
+threatened pregnancy,vaginal cyst,72,72,72
+herniated disk,spinal stenosis,65,65,65
+actinic keratosis,skin pigmentation disorder,63,63,63
+eczema,skin polyp,61,61,61
+acute sinusitis,nose disorder,60,60,60
+herniated disk,spondylosis,60,60,60
+fungal infection of the hair,psoriasis,59,59,59
+spontaneous abortion,threatened pregnancy,58,58,58
+acute bronchitis,pneumonia,56,56,56
+acute pancreatitis,gallstone,55,55,55
+actinic keratosis,skin polyp,54,54,54
+depression,personality disorder,54,54,54
+eczema,skin pigmentation disorder,54,54,54
+fungal infection of the hair,skin polyp,53,53,53
+depression,marijuana abuse,52,52,52
+actinic keratosis,psoriasis,51,51,51
+appendicitis,diverticulitis,50,50,50
+acute bronchitis,asthma,49,49,49
+acute bronchospasm,chronic obstructive pulmonary disease (copd),48,48,48
+hemorrhoids,rectal disorder,48,48,48
+acute bronchospasm,asthma,45,45,45
+idiopathic excessive menstruation,idiopathic irregular menstrual cycle,45,45,45
+fungal infection of the hair,skin pigmentation disorder,43,43,43
+acute bronchitis,acute bronchospasm,41,41,41
+acute pancreatitis,cholecystitis,40,40,40
+actinic keratosis,contact dermatitis,39,39,39
+acute bronchospasm,croup,38,38,38
+psoriasis,skin polyp,37,37,37
+common cold,strep throat,35,35,35
+contact dermatitis,eczema,35,35,35
+idiopathic excessive menstruation,idiopathic painful menstruation,35,35,35
+contact dermatitis,skin pigmentation disorder,34,34,34
+eczema,fungal infection of the hair,34,34,34
+contact dermatitis,skin polyp,33,33,33
+chronic obstructive pulmonary disease (copd),pneumonia,32,32,32
+marijuana abuse,schizophrenia,32,32,32
+actinic keratosis,fungal infection of the hair,31,31,31
+acute bronchiolitis,acute bronchospasm,31,31,31
+complex regional pain syndrome,peripheral nerve disorder,30,30,30
+pelvic inflammatory disease,vulvodynia,30,30,30
+acute bronchiolitis,croup,29,29,29
+cystitis,urinary tract infection,29,29,29
+idiopathic irregular menstrual cycle,idiopathic painful menstruation,28,28,28
+diverticulitis,noninfectious gastroenteritis,26,26,26
+anxiety,panic disorder,25,25,25
+diverticulitis,infectious gastroenteritis,25,25,25
+brachial neuritis,herniated disk,24,24,24
+croup,pneumonia,24,24,24
+complex regional pain syndrome,spondylosis,23,23,23
+problem during pregnancy,threatened pregnancy,23,23,23
+conjunctivitis due to allergy,cornea infection,22,22,22
+temporary or benign blood in urine,urinary tract infection,22,22,22
+acute bronchiolitis,pneumonia,21,21,21
+asthma,pneumonia,21,21,21
+brachial neuritis,complex regional pain syndrome,20,20,20
+brachial neuritis,spinal stenosis,20,20,20
+croup,otitis media,20,20,20
+sebaceous cyst,skin pigmentation disorder,20,20,20
+sebaceous cyst,skin polyp,20,20,20
+common cold,otitis media,19,19,19
+common cold,pneumonia,19,19,19
+contact dermatitis,fungal infection of the hair,19,19,19
+depression,schizophrenia,19,19,19
+herniated disk,peripheral nerve disorder,19,19,19
+complex regional pain syndrome,herniated disk,17,17,17
+gout,injury to the leg,17,17,17
+problem during pregnancy,spontaneous abortion,17,17,17
+angina,sinus bradycardia,16,16,16
+carpal tunnel syndrome,injury to the arm,16,16,16
+contact dermatitis,psoriasis,16,16,16
+pneumonia,sepsis,16,16,16
+acute bronchitis,acute sinusitis,15,15,15
+acute bronchospasm,common cold,15,15,15
+brachial neuritis,degenerative disc disease,15,15,15
+common cold,croup,15,15,15
+complex regional pain syndrome,spinal stenosis,15,15,15
+gastrointestinal hemorrhage,hyperemesis gravidarum,15,15,15
+actinic keratosis,eczema,14,14,14
+acute bronchiolitis,acute bronchitis,14,14,14
+acute bronchiolitis,asthma,14,14,14
+appendicitis,infectious gastroenteritis,14,14,14
+appendicitis,noninfectious gastroenteritis,14,14,14
+chronic constipation,diverticulitis,14,14,14
+dental caries,gum disease,14,14,14
+otitis externa (swimmer's ear),otitis media,14,14,14
+sickle cell crisis,spondylosis,14,14,14
+allergy,eczema,13,13,13
+brachial neuritis,spondylosis,13,13,13
+idiopathic painful menstruation,vaginal cyst,13,13,13
+multiple sclerosis,peripheral nerve disorder,13,13,13
+spontaneous abortion,vulvodynia,13,13,13
+acute bronchitis,croup,12,12,12
+eczema,psoriasis,12,12,12
+vaginitis,vulvodynia,12,12,12
+acute sinusitis,chronic obstructive pulmonary disease (copd),11,11,11
+acute sinusitis,common cold,11,11,11
+chronic constipation,rectal disorder,11,11,11
+complex regional pain syndrome,degenerative disc disease,11,11,11
+complex regional pain syndrome,sprain or strain,11,11,11
+heart failure,hypertensive heart disease,11,11,11
+problem during pregnancy,vaginal cyst,11,11,11
+angina,heart attack,10,10,10
+esophagitis,hiatal hernia,10,10,10
+idiopathic irregular menstrual cycle,spontaneous abortion,10,10,10
+problem during pregnancy,vulvodynia,10,10,10
+spondylosis,sprain or strain,10,10,10
+acute bronchitis,nose disorder,9,9,9
+acute pancreatitis,appendicitis,9,9,9
+appendicitis,cholecystitis,9,9,9
+brachial neuritis,sprain or strain,9,9,9
+chronic obstructive pulmonary disease (copd),croup,9,9,9
+common cold,nose disorder,9,9,9
+cornea infection,macular degeneration,9,9,9
+esophagitis,gallstone,9,9,9
+herniated disk,sprain or strain,9,9,9
+otitis media,strep throat,9,9,9
+pain after an operation,sickle cell crisis,9,9,9
+vaginal cyst,vulvodynia,9,9,9
+acute bronchitis,common cold,8,8,8
+acute bronchospasm,otitis media,8,8,8
+arthritis of the hip,spondylosis,8,8,8
+conjunctivitis due to allergy,seasonal allergies (hay fever),8,8,8
+ear drum damage,eustachian tube dysfunction (ear disorder),8,8,8
+ear drum damage,otitis media,8,8,8
+gallstone,hiatal hernia,8,8,8
+idiopathic excessive menstruation,vaginal cyst,8,8,8
+idiopathic painful menstruation,threatened pregnancy,8,8,8
+injury to the trunk,sprain or strain,8,8,8
+pelvic inflammatory disease,temporary or benign blood in urine,8,8,8
+spinal stenosis,sprain or strain,8,8,8
+acute bronchiolitis,chronic obstructive pulmonary disease (copd),7,7,7
+acute pancreatitis,esophagitis,7,7,7
+acute pancreatitis,hiatal hernia,7,7,7
+acute sinusitis,otitis media,7,7,7
+acute sinusitis,seasonal allergies (hay fever),7,7,7
+allergy,contact dermatitis,7,7,7
+chronic back pain,spondylosis,7,7,7
+conjunctivitis,conjunctivitis due to allergy,7,7,7
+cornea infection,stye,7,7,7
+diverticulitis,liver disease,7,7,7
+ear drum damage,otitis externa (swimmer's ear),7,7,7
+gastrointestinal hemorrhage,noninfectious gastroenteritis,7,7,7
+heart attack,sinus bradycardia,7,7,7
+hyperemesis gravidarum,noninfectious gastroenteritis,7,7,7
+idiopathic irregular menstrual cycle,vaginal cyst,7,7,7
+nose disorder,seasonal allergies (hay fever),7,7,7
+otitis media,pneumonia,7,7,7
+pneumonia,strep throat,7,7,7
+threatened pregnancy,vulvodynia,7,7,7
+actinic keratosis,sebaceous cyst,6,6,6
+acute bronchospasm,esophagitis,6,6,6
+acute kidney injury,drug reaction,6,6,6
+acute pancreatitis,diverticulitis,6,6,6
+acute sinusitis,pneumonia,6,6,6
+appendicitis,chronic constipation,6,6,6
+appendicitis,problem during pregnancy,6,6,6
+chronic back pain,degenerative disc disease,6,6,6
+chronic back pain,spinal stenosis,6,6,6
+chronic obstructive pulmonary disease (copd),esophagitis,6,6,6
+idiopathic excessive menstruation,threatened pregnancy,6,6,6
+idiopathic irregular menstrual cycle,threatened pregnancy,6,6,6
+injury to the trunk,spinal stenosis,6,6,6
+nose disorder,pneumonia,6,6,6
+pelvic inflammatory disease,urinary tract infection,6,6,6
+acute kidney injury,gastrointestinal hemorrhage,5,5,5
+acute pancreatitis,pain after an operation,5,5,5
+acute sinusitis,croup,5,5,5
+allergy,drug reaction,5,5,5
+arthritis of the hip,chronic back pain,5,5,5
+arthritis of the hip,sickle cell crisis,5,5,5
+asthma,croup,5,5,5
+asthma,heart failure,5,5,5
+cholecystitis,esophagitis,5,5,5
+cholecystitis,vulvodynia,5,5,5
+chronic back pain,herniated disk,5,5,5
+chronic constipation,gastrointestinal hemorrhage,5,5,5
+chronic constipation,noninfectious gastroenteritis,5,5,5
+common cold,seasonal allergies (hay fever),5,5,5
+conjunctivitis,seasonal allergies (hay fever),5,5,5
+conjunctivitis due to allergy,stye,5,5,5
+croup,strep throat,5,5,5
+cystitis,vaginitis,5,5,5
+developmental disability,marijuana abuse,5,5,5
+fungal infection of the hair,sebaceous cyst,5,5,5
+gastrointestinal hemorrhage,hemorrhoids,5,5,5
+gastrointestinal hemorrhage,liver disease,5,5,5
+herniated disk,sickle cell crisis,5,5,5
+nose disorder,otitis media,5,5,5
+pelvic inflammatory disease,vaginitis,5,5,5
+peripheral nerve disorder,spinal stenosis,5,5,5
+psoriasis,sebaceous cyst,5,5,5
+seasonal allergies (hay fever),strep throat,5,5,5
+vaginal cyst,vaginitis,5,5,5
+acute bronchiolitis,diaper rash,4,4,4
+acute bronchiolitis,otitis media,4,4,4
+acute bronchiolitis,sepsis,4,4,4
+acute bronchitis,seasonal allergies (hay fever),4,4,4
+acute bronchospasm,acute sinusitis,4,4,4
+acute bronchospasm,strep throat,4,4,4
+acute kidney injury,esophagitis,4,4,4
+acute pancreatitis,infectious gastroenteritis,4,4,4
+appendicitis,liver disease,4,4,4
+arthritis of the hip,degenerative disc disease,4,4,4
+arthritis of the hip,spinal stenosis,4,4,4
+brachial neuritis,carpal tunnel syndrome,4,4,4
+cholecystitis,diverticulitis,4,4,4
+cholecystitis,pain after an operation,4,4,4
+cholecystitis,sickle cell crisis,4,4,4
+chronic constipation,hemorrhoids,4,4,4
+chronic constipation,problem during pregnancy,4,4,4
+chronic obstructive pulmonary disease (copd),common cold,4,4,4
+complex regional pain syndrome,sickle cell crisis,4,4,4
+conjunctivitis,cornea infection,4,4,4
+conjunctivitis due to allergy,macular degeneration,4,4,4
+cystitis,pelvic inflammatory disease,4,4,4
+degenerative disc disease,sickle cell crisis,4,4,4
+degenerative disc disease,sprain or strain,4,4,4
+developmental disability,personality disorder,4,4,4
+diverticulitis,gallstone,4,4,4
+diverticulitis,pelvic inflammatory disease,4,4,4
+esophagitis,pain after an operation,4,4,4
+esophagitis,pneumonia,4,4,4
+esophagitis,sickle cell crisis,4,4,4
+eustachian tube dysfunction (ear disorder),otitis externa (swimmer's ear),4,4,4
+gallstone,sickle cell crisis,4,4,4
+hypertensive heart disease,sinus bradycardia,4,4,4
+idiopathic painful menstruation,vaginitis,4,4,4
+noninfectious gastroenteritis,sepsis,4,4,4
+nose disorder,strep throat,4,4,4
+pelvic inflammatory disease,problem during pregnancy,4,4,4
+temporary or benign blood in urine,vaginitis,4,4,4
+acute bronchiolitis,nose disorder,3,3,3
+acute bronchiolitis,strep throat,3,3,3
+acute bronchospasm,sepsis,3,3,3
+acute pancreatitis,hyperemesis gravidarum,3,3,3
+acute pancreatitis,noninfectious gastroenteritis,3,3,3
+acute pancreatitis,sickle cell crisis,3,3,3
+acute sinusitis,asthma,3,3,3
+acute sinusitis,conjunctivitis,3,3,3
+acute sinusitis,otitis externa (swimmer's ear),3,3,3
+appendicitis,gallstone,3,3,3
+appendicitis,vulvodynia,3,3,3
+arthritis of the hip,complex regional pain syndrome,3,3,3
+asthma,nose disorder,3,3,3
+asthma,sepsis,3,3,3
+benign prostatic hyperplasia (bph),temporary or benign blood in urine,3,3,3
+bursitis,injury to the arm,3,3,3
+bursitis,spondylosis,3,3,3
+cholecystitis,hiatal hernia,3,3,3
+cholecystitis,pelvic inflammatory disease,3,3,3
+chronic back pain,complex regional pain syndrome,3,3,3
+chronic back pain,pain after an operation,3,3,3
+chronic constipation,infectious gastroenteritis,3,3,3
+chronic constipation,vulvodynia,3,3,3
+chronic obstructive pulmonary disease (copd),heart failure,3,3,3
+chronic obstructive pulmonary disease (copd),nose disorder,3,3,3
+common cold,infectious gastroenteritis,3,3,3
+complex regional pain syndrome,pain after an operation,3,3,3
+conjunctivitis,pneumonia,3,3,3
+contact dermatitis,sebaceous cyst,3,3,3
+degenerative disc disease,injury to the trunk,3,3,3
+depression,panic disorder,3,3,3
+diverticulitis,gastrointestinal hemorrhage,3,3,3
+diverticulitis,rectal disorder,3,3,3
+diverticulitis,urinary tract infection,3,3,3
+diverticulitis,vulvodynia,3,3,3
+drug reaction,hyperemesis gravidarum,3,3,3
+esophagitis,liver disease,3,3,3
+esophagitis,noninfectious gastroenteritis,3,3,3
+gallstone,pain after an operation,3,3,3
+heart failure,pneumonia,3,3,3
+hyperemesis gravidarum,infectious gastroenteritis,3,3,3
+hypoglycemia,multiple sclerosis,3,3,3
+idiopathic irregular menstrual cycle,problem during pregnancy,3,3,3
+idiopathic irregular menstrual cycle,vulvodynia,3,3,3
+idiopathic painful menstruation,problem during pregnancy,3,3,3
+idiopathic painful menstruation,spontaneous abortion,3,3,3
+idiopathic painful menstruation,vulvodynia,3,3,3
+infectious gastroenteritis,liver disease,3,3,3
+marijuana abuse,panic disorder,3,3,3
+noninfectious gastroenteritis,rectal disorder,3,3,3
+otitis externa (swimmer's ear),strep throat,3,3,3
+otitis media,seasonal allergies (hay fever),3,3,3
+pain after an operation,problem during pregnancy,3,3,3
+pelvic inflammatory disease,threatened pregnancy,3,3,3
+acute bronchiolitis,heart failure,2,2,2
+acute bronchitis,esophagitis,2,2,2
+acute bronchitis,heart failure,2,2,2
+acute bronchitis,strep throat,2,2,2
+acute bronchospasm,acute kidney injury,2,2,2
+acute bronchospasm,conjunctivitis,2,2,2
+acute bronchospasm,heart failure,2,2,2
+acute bronchospasm,seasonal allergies (hay fever),2,2,2
+acute kidney injury,chronic constipation,2,2,2
+acute kidney injury,sinus bradycardia,2,2,2
+acute pancreatitis,liver disease,2,2,2
+acute pancreatitis,vulvodynia,2,2,2
+acute sinusitis,strep throat,2,2,2
+allergy,fungal infection of the hair,2,2,2
+allergy,psoriasis,2,2,2
+angina,anxiety,2,2,2
+angina,asthma,2,2,2
+angina,heart failure,2,2,2
+angina,hypertensive heart disease,2,2,2
+anxiety,depression,2,2,2
+anxiety,sinus bradycardia,2,2,2
+appendicitis,hyperemesis gravidarum,2,2,2
+appendicitis,idiopathic painful menstruation,2,2,2
+asthma,heart attack,2,2,2
+brachial neuritis,sickle cell crisis,2,2,2
+carpal tunnel syndrome,complex regional pain syndrome,2,2,2
+carpal tunnel syndrome,herniated disk,2,2,2
+carpal tunnel syndrome,peripheral nerve disorder,2,2,2
+cholecystitis,chronic constipation,2,2,2
+chronic back pain,injury to the trunk,2,2,2
+chronic back pain,sickle cell crisis,2,2,2
+chronic back pain,sprain or strain,2,2,2
+chronic constipation,cystitis,2,2,2
+chronic constipation,idiopathic painful menstruation,2,2,2
+chronic constipation,pain after an operation,2,2,2
+chronic constipation,pelvic inflammatory disease,2,2,2
+chronic obstructive pulmonary disease (copd),otitis media,2,2,2
+chronic obstructive pulmonary disease (copd),strep throat,2,2,2
+common cold,esophagitis,2,2,2
+common cold,otitis externa (swimmer's ear),2,2,2
+common cold,sepsis,2,2,2
+complex regional pain syndrome,multiple sclerosis,2,2,2
+concussion,pain after an operation,2,2,2
+croup,diaper rash,2,2,2
+croup,nose disorder,2,2,2
+croup,seasonal allergies (hay fever),2,2,2
+cystitis,problem during pregnancy,2,2,2
+degenerative disc disease,peripheral nerve disorder,2,2,2
+diaper rash,noninfectious gastroenteritis,2,2,2
+diaper rash,strep throat,2,2,2
+diverticulitis,hyperemesis gravidarum,2,2,2
+diverticulitis,problem during pregnancy,2,2,2
+ear drum damage,nose disorder,2,2,2
+ear drum damage,seasonal allergies (hay fever),2,2,2
+esophagitis,heart failure,2,2,2
+esophagitis,otitis media,2,2,2
+esophagitis,strep throat,2,2,2
+gallstone,infectious gastroenteritis,2,2,2
+gallstone,liver disease,2,2,2
+gallstone,noninfectious gastroenteritis,2,2,2
+gallstone,vulvodynia,2,2,2
+gastrointestinal hemorrhage,infectious gastroenteritis,2,2,2
+gastrointestinal hemorrhage,rectal disorder,2,2,2
+gout,sprain or strain,2,2,2
+heart attack,heart failure,2,2,2
+heart failure,sepsis,2,2,2
+herniated disk,injury to the trunk,2,2,2
+hiatal hernia,rectal disorder,2,2,2
+hyperemesis gravidarum,liver disease,2,2,2
+hyperemesis gravidarum,problem during pregnancy,2,2,2
+hypertensive heart disease,panic disorder,2,2,2
+idiopathic excessive menstruation,spontaneous abortion,2,2,2
+infectious gastroenteritis,sepsis,2,2,2
+liver disease,noninfectious gastroenteritis,2,2,2
+noninfectious gastroenteritis,pain after an operation,2,2,2
+noninfectious gastroenteritis,strep throat,2,2,2
+nose disorder,otitis externa (swimmer's ear),2,2,2
+otitis externa (swimmer's ear),pneumonia,2,2,2
+otitis externa (swimmer's ear),seasonal allergies (hay fever),2,2,2
+pain after an operation,sprain or strain,2,2,2
+panic disorder,personality disorder,2,2,2
+panic disorder,schizophrenia,2,2,2
+panic disorder,sinus bradycardia,2,2,2
+psoriasis,pyogenic skin infection,2,2,2
+rectal disorder,spontaneous abortion,2,2,2
+rectal disorder,vulvodynia,2,2,2
+sepsis,strep throat,2,2,2
+urinary tract infection,vulvodynia,2,2,2
+actinic keratosis,allergy,1,1,1
+actinic keratosis,drug reaction,1,1,1
+actinic keratosis,pyogenic skin infection,1,1,1
+acute bronchiolitis,acute sinusitis,1,1,1
+acute bronchiolitis,appendicitis,1,1,1
+acute bronchiolitis,common cold,1,1,1
+acute bronchiolitis,ear drum damage,1,1,1
+acute bronchiolitis,noninfectious gastroenteritis,1,1,1
+acute bronchiolitis,obstructive sleep apnea (osa),1,1,1
+acute bronchiolitis,seasonal allergies (hay fever),1,1,1
+acute bronchitis,acute kidney injury,1,1,1
+acute bronchitis,anxiety,1,1,1
+acute bronchitis,conjunctivitis,1,1,1
+acute bronchitis,hypertensive heart disease,1,1,1
+acute bronchitis,otitis media,1,1,1
+acute bronchitis,sinus bradycardia,1,1,1
+acute bronchospasm,anxiety,1,1,1
+acute bronchospasm,hypertensive heart disease,1,1,1
+acute bronchospasm,nose disorder,1,1,1
+acute bronchospasm,otitis externa (swimmer's ear),1,1,1
+acute bronchospasm,sinus bradycardia,1,1,1
+acute kidney injury,anxiety,1,1,1
+acute kidney injury,cholecystitis,1,1,1
+acute kidney injury,chronic obstructive pulmonary disease (copd),1,1,1
+acute kidney injury,croup,1,1,1
+acute kidney injury,hypertensive heart disease,1,1,1
+acute kidney injury,liver disease,1,1,1
+acute kidney injury,multiple sclerosis,1,1,1
+acute kidney injury,pain after an operation,1,1,1
+acute kidney injury,pneumonia,1,1,1
+acute kidney injury,sepsis,1,1,1
+acute pancreatitis,chronic constipation,1,1,1
+acute pancreatitis,otitis media,1,1,1
+acute pancreatitis,pelvic inflammatory disease,1,1,1
+acute sinusitis,ear drum damage,1,1,1
+allergy,conjunctivitis,1,1,1
+allergy,conjunctivitis due to allergy,1,1,1
+allergy,seasonal allergies (hay fever),1,1,1
+allergy,stye,1,1,1
+angina,injury to the arm,1,1,1
+angina,panic disorder,1,1,1
+angina,sepsis,1,1,1
+anxiety,chronic obstructive pulmonary disease (copd),1,1,1
+anxiety,esophagitis,1,1,1
+anxiety,hypertensive heart disease,1,1,1
+anxiety,marijuana abuse,1,1,1
+anxiety,obstructive sleep apnea (osa),1,1,1
+anxiety,personality disorder,1,1,1
+anxiety,pneumonia,1,1,1
+anxiety,schizophrenia,1,1,1
+appendicitis,cystitis,1,1,1
+appendicitis,esophagitis,1,1,1
+appendicitis,gastrointestinal hemorrhage,1,1,1
+appendicitis,hemorrhoids,1,1,1
+appendicitis,idiopathic irregular menstrual cycle,1,1,1
+appendicitis,pain after an operation,1,1,1
+appendicitis,pelvic inflammatory disease,1,1,1
+appendicitis,rectal disorder,1,1,1
+appendicitis,sepsis,1,1,1
+appendicitis,spontaneous abortion,1,1,1
+appendicitis,strep throat,1,1,1
+appendicitis,threatened pregnancy,1,1,1
+appendicitis,urinary tract infection,1,1,1
+appendicitis,vaginal cyst,1,1,1
+appendicitis,vaginitis,1,1,1
+arthritis of the hip,herniated disk,1,1,1
+arthritis of the hip,injury to the leg,1,1,1
+arthritis of the hip,peripheral nerve disorder,1,1,1
+arthritis of the hip,sprain or strain,1,1,1
+asthma,common cold,1,1,1
+asthma,diaper rash,1,1,1
+asthma,ear drum damage,1,1,1
+asthma,hypertensive heart disease,1,1,1
+asthma,panic disorder,1,1,1
+asthma,seasonal allergies (hay fever),1,1,1
+asthma,strep throat,1,1,1
+benign prostatic hyperplasia (bph),cystitis,1,1,1
+brachial neuritis,bursitis,1,1,1
+brachial neuritis,concussion,1,1,1
+brachial neuritis,injury to the arm,1,1,1
+bursitis,degenerative disc disease,1,1,1
+bursitis,gout,1,1,1
+bursitis,herniated disk,1,1,1
+bursitis,injury to the leg,1,1,1
+bursitis,spinal stenosis,1,1,1
+carpal tunnel syndrome,spinal stenosis,1,1,1
+carpal tunnel syndrome,sprain or strain,1,1,1
+cholecystitis,chronic back pain,1,1,1
+cholecystitis,hemorrhoids,1,1,1
+cholecystitis,idiopathic irregular menstrual cycle,1,1,1
+cholecystitis,idiopathic painful menstruation,1,1,1
+cholecystitis,infectious gastroenteritis,1,1,1
+cholecystitis,injury to the trunk,1,1,1
+cholecystitis,noninfectious gastroenteritis,1,1,1
+cholecystitis,problem during pregnancy,1,1,1
+cholecystitis,rectal disorder,1,1,1
+cholecystitis,spontaneous abortion,1,1,1
+cholecystitis,threatened pregnancy,1,1,1
+cholecystitis,vaginal cyst,1,1,1
+chronic back pain,gallstone,1,1,1
+chronic back pain,injury to the leg,1,1,1
+chronic back pain,peripheral nerve disorder,1,1,1
+chronic constipation,esophagitis,1,1,1
+chronic constipation,hyperemesis gravidarum,1,1,1
+chronic constipation,idiopathic irregular menstrual cycle,1,1,1
+chronic constipation,liver disease,1,1,1
+chronic constipation,spontaneous abortion,1,1,1
+chronic constipation,temporary or benign blood in urine,1,1,1
+chronic constipation,threatened pregnancy,1,1,1
+chronic constipation,urinary tract infection,1,1,1
+chronic constipation,vaginal cyst,1,1,1
+chronic constipation,vaginitis,1,1,1
+chronic obstructive pulmonary disease (copd),conjunctivitis,1,1,1
+chronic obstructive pulmonary disease (copd),diaper rash,1,1,1
+chronic obstructive pulmonary disease (copd),ear drum damage,1,1,1
+chronic obstructive pulmonary disease (copd),hypertensive heart disease,1,1,1
+chronic obstructive pulmonary disease (copd),seasonal allergies (hay fever),1,1,1
+chronic obstructive pulmonary disease (copd),sinus bradycardia,1,1,1
+common cold,eustachian tube dysfunction (ear disorder),1,1,1
+common cold,noninfectious gastroenteritis,1,1,1
+complex regional pain syndrome,injury to the arm,1,1,1
+concussion,drug reaction,1,1,1
+concussion,hyperemesis gravidarum,1,1,1
+concussion,problem during pregnancy,1,1,1
+concussion,spinal stenosis,1,1,1
+conjunctivitis,croup,1,1,1
+conjunctivitis,nose disorder,1,1,1
+conjunctivitis,otitis externa (swimmer's ear),1,1,1
+conjunctivitis,strep throat,1,1,1
+contact dermatitis,drug reaction,1,1,1
+contact dermatitis,pyogenic skin infection,1,1,1
+croup,ear drum damage,1,1,1
+croup,esophagitis,1,1,1
+croup,eustachian tube dysfunction (ear disorder),1,1,1
+cystitis,idiopathic painful menstruation,1,1,1
+cystitis,spontaneous abortion,1,1,1
+cystitis,threatened pregnancy,1,1,1
+cystitis,vulvodynia,1,1,1
+degenerative disc disease,injury to the leg,1,1,1
+degenerative disc disease,pain after an operation,1,1,1
+dental caries,otitis externa (swimmer's ear),1,1,1
+developmental disability,hypoglycemia,1,1,1
+developmental disability,panic disorder,1,1,1
+diaper rash,diverticulitis,1,1,1
+diaper rash,ear drum damage,1,1,1
+diaper rash,nose disorder,1,1,1
+diaper rash,seasonal allergies (hay fever),1,1,1
+diaper rash,sepsis,1,1,1
+diverticulitis,spontaneous abortion,1,1,1
+drug reaction,eczema,1,1,1
+drug reaction,hiatal hernia,1,1,1
+drug reaction,noninfectious gastroenteritis,1,1,1
+ear drum damage,strep throat,1,1,1
+eczema,pyogenic skin infection,1,1,1
+esophagitis,heart attack,1,1,1
+esophagitis,hyperemesis gravidarum,1,1,1
+esophagitis,hypertensive heart disease,1,1,1
+esophagitis,infectious gastroenteritis,1,1,1
+esophagitis,sinus bradycardia,1,1,1
+eustachian tube dysfunction (ear disorder),otitis media,1,1,1
+eustachian tube dysfunction (ear disorder),seasonal allergies (hay fever),1,1,1
+eustachian tube dysfunction (ear disorder),strep throat,1,1,1
+gallstone,hemorrhoids,1,1,1
+gallstone,hyperemesis gravidarum,1,1,1
+gastrointestinal hemorrhage,hypoglycemia,1,1,1
+gout,pyogenic skin infection,1,1,1
+heart attack,hypertensive heart disease,1,1,1
+heart attack,hypoglycemia,1,1,1
+heart attack,liver disease,1,1,1
+heart attack,panic disorder,1,1,1
+heart attack,sepsis,1,1,1
+heart failure,nose disorder,1,1,1
+heart failure,panic disorder,1,1,1
+heart failure,sinus bradycardia,1,1,1
+hemorrhoids,hiatal hernia,1,1,1
+hemorrhoids,idiopathic irregular menstrual cycle,1,1,1
+hemorrhoids,idiopathic painful menstruation,1,1,1
+hemorrhoids,liver disease,1,1,1
+hemorrhoids,problem during pregnancy,1,1,1
+hemorrhoids,spontaneous abortion,1,1,1
+hemorrhoids,threatened pregnancy,1,1,1
+hemorrhoids,vaginal cyst,1,1,1
+hemorrhoids,vulvodynia,1,1,1
+herniated disk,injury to the arm,1,1,1
+herniated disk,injury to the leg,1,1,1
+herniated disk,pain after an operation,1,1,1
+hiatal hernia,hyperemesis gravidarum,1,1,1
+hiatal hernia,liver disease,1,1,1
+hiatal hernia,vulvodynia,1,1,1
+hyperemesis gravidarum,multiple sclerosis,1,1,1
+hyperemesis gravidarum,otitis media,1,1,1
+hyperemesis gravidarum,pain after an operation,1,1,1
+hyperemesis gravidarum,pelvic inflammatory disease,1,1,1
+hyperemesis gravidarum,sepsis,1,1,1
+hyperemesis gravidarum,vaginitis,1,1,1
+hyperemesis gravidarum,vulvodynia,1,1,1
+hypertensive heart disease,pneumonia,1,1,1
+hypoglycemia,marijuana abuse,1,1,1
+hypoglycemia,panic disorder,1,1,1
+idiopathic excessive menstruation,problem during pregnancy,1,1,1
+idiopathic excessive menstruation,vulvodynia,1,1,1
+idiopathic irregular menstrual cycle,rectal disorder,1,1,1
+idiopathic painful menstruation,rectal disorder,1,1,1
+infectious gastroenteritis,otitis media,1,1,1
+infectious gastroenteritis,pelvic inflammatory disease,1,1,1
+infectious gastroenteritis,problem during pregnancy,1,1,1
+infectious gastroenteritis,strep throat,1,1,1
+injury to the leg,pyogenic skin infection,1,1,1
+injury to the leg,sickle cell crisis,1,1,1
+injury to the trunk,pain after an operation,1,1,1
+injury to the trunk,sickle cell crisis,1,1,1
+injury to the trunk,spondylosis,1,1,1
+liver disease,pelvic inflammatory disease,1,1,1
+liver disease,problem during pregnancy,1,1,1
+liver disease,rectal disorder,1,1,1
+liver disease,sepsis,1,1,1
+liver disease,vulvodynia,1,1,1
+macular degeneration,stye,1,1,1
+multiple sclerosis,sinus bradycardia,1,1,1
+noninfectious gastroenteritis,otitis media,1,1,1
+noninfectious gastroenteritis,problem during pregnancy,1,1,1
+obstructive sleep apnea (osa),panic disorder,1,1,1
+obstructive sleep apnea (osa),sepsis,1,1,1
+pain after an operation,pelvic inflammatory disease,1,1,1
+pain after an operation,peripheral nerve disorder,1,1,1
+pain after an operation,spinal stenosis,1,1,1
+pain after an operation,spondylosis,1,1,1
+pain after an operation,urinary tract infection,1,1,1
+pain after an operation,vulvodynia,1,1,1
+pelvic inflammatory disease,spontaneous abortion,1,1,1
+pelvic inflammatory disease,vaginal cyst,1,1,1
+peripheral nerve disorder,sickle cell crisis,1,1,1
+peripheral nerve disorder,spondylosis,1,1,1
+pneumonia,seasonal allergies (hay fever),1,1,1
+pneumonia,sinus bradycardia,1,1,1
+problem during pregnancy,rectal disorder,1,1,1
+problem during pregnancy,vaginitis,1,1,1
+pyogenic skin infection,skin pigmentation disorder,1,1,1
+rectal disorder,threatened pregnancy,1,1,1
+rectal disorder,vaginal cyst,1,1,1
+sickle cell crisis,spinal stenosis,1,1,1
+sickle cell crisis,sprain or strain,1,1,1

@@ -1,362 +1,212 @@
+
 from pathlib import Path
 import ast
-
 import pandas as pd
 
-
-# ============================================================
-# PATHS
-# ============================================================
-
 ROOT = Path(__file__).resolve().parents[1]
-
 RAW_DIR = ROOT / "data" / "raw"
-
-
-# ============================================================
-# LOAD RECOMMENDATION DATASETS
-# ============================================================
 
 print("Loading recommendation datasets...")
 
-description_df = pd.read_csv(
-    RAW_DIR / "description.csv"
-)
-
-medications_df = pd.read_csv(
-    RAW_DIR / "medications.csv"
-)
-
-precautions_df = pd.read_csv(
-    RAW_DIR / "precautions.csv"
-)
-
-diets_df = pd.read_csv(
-    RAW_DIR / "diets.csv"
-)
-
-workout_df = pd.read_csv(
-    RAW_DIR / "workout.csv"
-)
-
-print("Recommendation datasets loaded successfully!")
-
-
-# ============================================================
-# NORMALIZE DISEASE NAME
-# ============================================================
 
 def normalize_disease_name(disease):
+    disease = " ".join(str(disease).strip().lower().split())
 
-    disease = str(disease).strip().lower()
+    aliases = {
+        "copd": "chronic obstructive pulmonary disease (copd)"
+    }
 
-    # Handle COPD naming mismatch
-    if disease == "copd":
-        return "chronic obstructive pulmonary disease (copd)"
+    return aliases.get(disease, disease)
 
-    return disease
-
-
-# ============================================================
-# PREPARE LOOKUP TABLES
-# ============================================================
-
-description_df["disease_key"] = (
-    description_df["Disease"]
-    .apply(normalize_disease_name)
-)
-
-medications_df["disease_key"] = (
-    medications_df["Disease"]
-    .apply(normalize_disease_name)
-)
-
-precautions_df["disease_key"] = (
-    precautions_df["Disease"]
-    .apply(normalize_disease_name)
-)
-
-diets_df["disease_key"] = (
-    diets_df["Disease"]
-    .apply(normalize_disease_name)
-)
-
-workout_df["disease_key"] = (
-    workout_df["Disease"]
-    .apply(normalize_disease_name)
-)
-
-
-# ============================================================
-# CONVERT STRING LIST INTO PYTHON LIST
-# ============================================================
 
 def parse_list(value):
-
     if pd.isna(value):
         return []
 
-    # If CSV contains a string representation of a list
     if isinstance(value, str):
+        value = value.strip()
+
+        if not value:
+            return []
 
         try:
-
             parsed = ast.literal_eval(value)
 
             if isinstance(parsed, list):
-
                 return [
                     str(item).strip()
                     for item in parsed
                     if str(item).strip()
                 ]
-
         except (ValueError, SyntaxError):
             pass
 
-        # If it is normal text
-        return [value.strip()] if value.strip() else []
+        return [value]
 
     return [str(value).strip()] if str(value).strip() else []
 
 
-# ============================================================
-# GET RECOMMENDATIONS
-# ============================================================
+def load_lookup(filename, content_columns):
+    df = pd.read_csv(RAW_DIR / filename)
+
+    required = {"Disease", *content_columns}
+    missing = required - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"{filename} is missing columns: {sorted(missing)}"
+        )
+
+    lookup = {}
+
+    for _, row in df.iterrows():
+        disease = normalize_disease_name(row["Disease"])
+
+        if not disease or disease == "nan":
+            continue
+
+        if disease not in lookup:
+            lookup[disease] = row
+
+    return lookup
+
+
+# Load each dataset once and create lookup dictionaries.
+description_lookup = load_lookup(
+    "description.csv", ["Description"]
+)
+
+medication_lookup = load_lookup(
+    "medications.csv", ["Medication"]
+)
+
+precaution_lookup = load_lookup(
+    "precautions.csv",
+    ["Precaution_1", "Precaution_2", "Precaution_3", "Precaution_4"]
+)
+
+diet_lookup = load_lookup("diets.csv", ["Diet"])
+workout_lookup = load_lookup("workout.csv", ["Workouts"])
+
+print("Recommendation datasets loaded successfully!")
+
 
 def get_recommendations(disease):
 
     disease_key = normalize_disease_name(disease)
 
-    # --------------------------------------------------------
-    # DESCRIPTION
-    # --------------------------------------------------------
+    # Description
+    description_row = description_lookup.get(disease_key)
+    description = ""
 
-    description_result = description_df[
-        description_df["disease_key"] == disease_key
-    ]
+    if description_row is not None:
+        value = description_row["Description"]
 
-    if description_result.empty:
+        if pd.notna(value) and str(value).strip():
+            description = str(value).strip()
 
+    if not description:
         description = "Description not available."
 
-    else:
+    # Medications
+    medication_row = medication_lookup.get(disease_key)
 
-        description = str(
-            description_result.iloc[0]["Description"]
-        )
+    medications = (
+        parse_list(medication_row["Medication"])
+        if medication_row is not None else []
+    )
 
+    # Precautions
+    precaution_row = precaution_lookup.get(disease_key)
+    precautions = []
 
-    # --------------------------------------------------------
-    # MEDICATIONS
-    # --------------------------------------------------------
-
-    medication_result = medications_df[
-        medications_df["disease_key"] == disease_key
-    ]
-
-    if medication_result.empty:
-
-        medications = []
-
-    else:
-
-        medications = parse_list(
-            medication_result.iloc[0]["Medication"]
-        )
-
-
-    # --------------------------------------------------------
-    # PRECAUTIONS
-    # --------------------------------------------------------
-
-    precaution_result = precautions_df[
-        precautions_df["disease_key"] == disease_key
-    ]
-
-    if precaution_result.empty:
-
-        precautions = []
-
-    else:
-
-        row = precaution_result.iloc[0]
-
-        precautions = []
-
+    if precaution_row is not None:
         for column in [
             "Precaution_1",
             "Precaution_2",
             "Precaution_3",
             "Precaution_4"
         ]:
+            value = precaution_row[column]
 
-            if pd.notna(row[column]):
+            if pd.notna(value) and str(value).strip():
+                precautions.append(str(value).strip())
 
-                precaution = str(
-                    row[column]
-                ).strip()
+    # Diet
+    diet_row = diet_lookup.get(disease_key)
 
-                if precaution:
-                    precautions.append(precaution)
+    diet = (
+        parse_list(diet_row["Diet"])
+        if diet_row is not None else []
+    )
 
+    # Workout
+    workout_row = workout_lookup.get(disease_key)
 
-    # --------------------------------------------------------
-    # DIET
-    # --------------------------------------------------------
+    workout = (
+        parse_list(workout_row["Workouts"])
+        if workout_row is not None else []
+    )
 
-    diet_result = diets_df[
-        diets_df["disease_key"] == disease_key
-    ]
-
-    if diet_result.empty:
-
-        diet = []
-
-    else:
-
-        diet = parse_list(
-            diet_result.iloc[0]["Diet"]
-        )
-
-
-    # --------------------------------------------------------
-    # WORKOUT
-    # --------------------------------------------------------
-
-    workout_result = workout_df[
-        workout_df["disease_key"] == disease_key
-    ]
-
-    if workout_result.empty:
-
-        workout = []
-
-    else:
-
-        workout = parse_list(
-            workout_result.iloc[0]["Workouts"]
-        )
-
-
-    # --------------------------------------------------------
-    # RETURN RESULT
-    # --------------------------------------------------------
+    availability = {
+        "description": description != "Description not available.",
+        "medications": bool(medications),
+        "precautions": bool(precautions),
+        "diet": bool(diet),
+        "workout": bool(workout)
+    }
 
     return {
-        "disease": disease,
+        "disease": str(disease),
         "description": description,
         "medications": medications,
         "precautions": precautions,
         "diet": diet,
-        "workout": workout
+        "workout": workout,
+        "recommendation_availability": availability
     }
 
 
-# ============================================================
-# DISPLAY LIST
-# ============================================================
-
 def display_list(items):
-
     if not items:
-
         print("Information not available.")
-
         return
 
     for item in items:
-
         print(f"• {item}")
 
 
-# ============================================================
-# STANDALONE TEST
-# ============================================================
-
 if __name__ == "__main__":
 
-    print("\n" + "=" * 70)
-    print("AI HEALTHMATE RECOMMENDATION SYSTEM")
-    print("=" * 70)
+    print("\n" + "=" * 60)
+    print("AI HEALTHMATE RECOMMENDATION TEST")
+    print("=" * 60)
 
-    disease = input(
-        "\nEnter disease name: "
-    ).strip()
+    disease = input("\nEnter disease name: ").strip()
 
-    recommendations = get_recommendations(
-        disease
-    )
+    result = get_recommendations(disease)
 
-    if recommendations["description"] == "Description not available.":
+    for category in [
+        "description",
+        "medications",
+        "precautions",
+        "diet",
+        "workout"
+    ]:
+        print(f"\n{category.upper()}")
 
-        print(
-            "\nDisease not found in the recommendation datasets."
-        )
+        value = result[category]
 
-    else:
+        if isinstance(value, list):
+            display_list(value)
+        else:
+            print(value)
 
-        print("\n" + "-" * 70)
-        print("DESCRIPTION")
-        print("-" * 70)
+    print("\nRECOMMENDATION AVAILABILITY")
+    for category, available in result[
+        "recommendation_availability"
+    ].items():
+        print(f"{category}: {'Available' if available else 'Unavailable'}")
 
-        print(
-            recommendations["description"]
-        )
-
-
-        print("\n" + "-" * 70)
-        print("MEDICATION INFORMATION")
-        print("-" * 70)
-
-        print(
-            "The following information is provided for "
-            "educational purposes only and is not a prescription. "
-            "Consult a qualified healthcare professional before "
-            "taking any medication."
-        )
-
-        display_list(
-            recommendations["medications"]
-        )
-
-
-        print("\n" + "-" * 70)
-        print("PRECAUTIONS")
-        print("-" * 70)
-
-        display_list(
-            recommendations["precautions"]
-        )
-
-
-        print("\n" + "-" * 70)
-        print("DIET")
-        print("-" * 70)
-
-        display_list(
-            recommendations["diet"]
-        )
-
-
-        print("\n" + "-" * 70)
-        print("WORKOUT")
-        print("-" * 70)
-
-        display_list(
-            recommendations["workout"]
-        )
-
-
-        print("\n" + "=" * 70)
-        print(
-            "DISCLAIMER: AI HealthMate provides educational "
-            "information and decision-support only."
-        )
-
-        print(
-            "The information provided is not a medical diagnosis "
-            "or a substitute for professional medical advice."
-        )
-
-        print("=" * 70)
+    print("\nEducational information only. "
+          "Not a medical diagnosis or prescription.")

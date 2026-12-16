@@ -1,0 +1,34 @@
+{
+    "hospitals": [
+        {
+            "file": "hospital_1.csv",
+            "rows": 32029,
+            "features": 230,
+            "disease_classes": 100,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "target_column": "diseases"
+        },
+        {
+            "file": "hospital_2.csv",
+            "rows": 32029,
+            "features": 230,
+            "disease_classes": 100,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "target_column": "diseases"
+        },
+        {
+            "file": "hospital_3.csv",
+            "rows": 32030,
+            "features": 230,
+            "disease_classes": 100,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "target_column": "diseases"
+        }
+    ],
+    "same_features": true,
+    "common_disease_count": 100,
+    "total_disease_count": 100
+}

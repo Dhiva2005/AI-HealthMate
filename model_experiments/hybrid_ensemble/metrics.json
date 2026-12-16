@@ -1,0 +1,78 @@
+{
+    "ensemble": "Weighted soft voting",
+    "weighting_metric": "Validation macro F1",
+    "models_loaded": [
+        "Random Forest",
+        "XGBoost",
+        "LightGBM",
+        "Neural Network (MLP)",
+        "DNN"
+    ],
+    "models_used": [
+        "Random Forest",
+        "XGBoost",
+        "LightGBM",
+        "Neural Network (MLP)",
+        "DNN"
+    ],
+    "individual_validation_metrics": {
+        "Random Forest": {
+            "accuracy": 0.8659266325557193,
+            "macro_precision": 0.8660887491178804,
+            "macro_recall": 0.8639930622748473,
+            "macro_f1": 0.8645710068558513,
+            "weighted_f1": 0.8663121542644969
+        },
+        "XGBoost": {
+            "accuracy": 0.8769404214725522,
+            "macro_precision": 0.8789684849070583,
+            "macro_recall": 0.8765430203431765,
+            "macro_f1": 0.8768693484651154,
+            "weighted_f1": 0.8778054020227343
+        },
+        "LightGBM": {
+            "accuracy": 0.8616772179342641,
+            "macro_precision": 0.8617577071630782,
+            "macro_recall": 0.8593379968023547,
+            "macro_f1": 0.8601616209972004,
+            "weighted_f1": 0.8619425172213135
+        },
+        "Neural Network (MLP)": {
+            "accuracy": 0.8863932009366057,
+            "macro_precision": 0.8962288392343095,
+            "macro_recall": 0.8860357046492412,
+            "macro_f1": 0.8856286013103675,
+            "weighted_f1": 0.8865993378849278
+        },
+        "DNN": {
+            "accuracy": 0.8866533691787356,
+            "macro_precision": 0.8904206184310678,
+            "macro_recall": 0.8883156720151522,
+            "macro_f1": 0.8870420380600124,
+            "weighted_f1": 0.8879591340289765
+        }
+    },
+    "ensemble_validation_metrics": {
+        "accuracy": 0.8678345329980054,
+        "macro_precision": 0.8684977758373461,
+        "macro_recall": 0.8667109360951837,
+        "macro_f1": 0.8670253884343961,
+        "weighted_f1": 0.8684405767562142
+    },
+    "ensemble_test_metrics_preliminary": {
+        "accuracy": 0.8755333541471537,
+        "macro_precision": 0.8754601637111054,
+        "macro_recall": 0.8755056735014726,
+        "macro_f1": 0.8748662678988071,
+        "weighted_f1": 0.8760927349816605
+    },
+    "weights": {
+        "Random Forest": 0.19764909113232318,
+        "XGBoost": 0.20046060808377142,
+        "LightGBM": 0.19664106391361796,
+        "Neural Network (MLP)": 0.20246305594535108,
+        "DNN": 0.2027861809249364
+    },
+    "elapsed_seconds": 97.73,
+    "note": "Test results are preliminary because the test set was previously used for model experiments. Evaluate a fresh untouched test set for final reporting."
+}

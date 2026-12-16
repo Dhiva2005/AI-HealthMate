@@ -1,17 +1,15 @@
 from pathlib import Path
 
 import pandas as pd
-import joblib
 
 
 # ============================================================
-# PATHS
+# PATH CONFIGURATION
 # ============================================================
 
 ROOT = Path(__file__).resolve().parents[1]
-
 PROCESSED_DIR = ROOT / "data" / "processed"
-MODEL_PATH = ROOT / "models" / "random_forest_model.pkl"
+FEATURES_PATH = PROCESSED_DIR / "X_train.csv"
 
 
 # ============================================================
@@ -85,265 +83,103 @@ SYMPTOM_ALIASES = {
 
 
 # ============================================================
-# LOAD MODEL DATA
+# LOAD SYMPTOM FEATURES
 # ============================================================
 
-def load_model_data():
+def load_symptoms():
+    """
+    Load the symptom feature names from the processed dataset.
 
-    print("Loading AI HealthMate model...")
+    This function loads only the feature names.
+    It does not load or run any prediction model.
+    """
 
-    model = joblib.load(MODEL_PATH)
+    if not FEATURES_PATH.exists():
+        raise FileNotFoundError(
+            f"Symptom feature file not found: {FEATURES_PATH}"
+        )
 
-    X_train = pd.read_csv(
-        PROCESSED_DIR / "X_train.csv",
-        nrows=1
-    )
-
+    X_train = pd.read_csv(FEATURES_PATH, nrows=1)
     symptoms = X_train.columns.tolist()
 
-    label_mapping = pd.read_csv(
-        PROCESSED_DIR / "label_mapping.csv"
-    )
-
-    label_map = dict(
-        zip(
-            label_mapping["encoded_label"],
-            label_mapping["disease"]
+    if not symptoms:
+        raise ValueError(
+            "No symptom features were found in X_train.csv."
         )
-    )
 
-    print("Model loaded successfully!")
-    print(f"Total symptoms available: {len(symptoms)}")
-
-    return model, symptoms, label_map
+    return symptoms
 
 
 # ============================================================
 # NORMALIZE USER SYMPTOM
 # ============================================================
 
-def normalize_symptom(user_symptom, symptoms):
+def normalize_symptom(user_symptom, symptoms=None):
+    """
+    Match a user-entered symptom to a supported symptom.
 
+    Parameters:
+        user_symptom: Symptom entered by the user.
+        symptoms: Optional list of valid symptom feature names.
+
+    Returns:
+        The canonical symptom name if recognized; otherwise None.
+    """
+
+    if not isinstance(user_symptom, str):
+        return None
+
+    normalized_input = user_symptom.strip().lower()
+
+    if not normalized_input:
+        return None
+
+    # Load the symptom names if they were not supplied.
+    if symptoms is None:
+        symptoms = load_symptoms()
+
+    # Case-insensitive lookup preserving the original feature names.
     symptom_lookup = {
         symptom.strip().lower(): symptom
         for symptom in symptoms
     }
 
-    normalized_input = user_symptom.strip().lower()
-
-    # Direct match
+    # Direct match.
     if normalized_input in symptom_lookup:
         return symptom_lookup[normalized_input]
 
-    # Alias match
-    if normalized_input in SYMPTOM_ALIASES:
+    # Alias match.
+    target = SYMPTOM_ALIASES.get(normalized_input)
 
-        target = SYMPTOM_ALIASES[normalized_input]
-
-        if target.lower() in symptom_lookup:
-            return symptom_lookup[target.lower()]
+    if target:
+        return symptom_lookup.get(target.strip().lower())
 
     return None
 
 
 # ============================================================
-# PREDICT DISEASE
-# ============================================================
-
-def predict_disease(
-    model,
-    symptoms,
-    label_map,
-    selected_symptoms
-):
-
-    # --------------------------------------------------------
-    # Create symptom-to-index lookup
-    # --------------------------------------------------------
-
-    symptom_index = {
-        symptom: index
-        for index, symptom in enumerate(symptoms)
-    }
-
-    # --------------------------------------------------------
-    # Create feature vector
-    # --------------------------------------------------------
-
-    input_data = [0] * len(symptoms)
-
-    for symptom in selected_symptoms:
-
-        if symptom in symptom_index:
-
-            index = symptom_index[symptom]
-
-            input_data[index] = 1
-
-    # --------------------------------------------------------
-    # Create DataFrame
-    # --------------------------------------------------------
-
-    input_df = pd.DataFrame(
-        [input_data],
-        columns=symptoms
-    )
-
-    # --------------------------------------------------------
-    # Predict disease
-    # --------------------------------------------------------
-
-    prediction = model.predict(input_df)[0]
-
-    disease = label_map[prediction]
-
-    # --------------------------------------------------------
-    # Calculate model score
-    # --------------------------------------------------------
-
-    probabilities = model.predict_proba(input_df)[0]
-
-    confidence = probabilities[prediction]
-
-    # --------------------------------------------------------
-    # Get top 3 predictions
-    # --------------------------------------------------------
-
-    top_indices = probabilities.argsort()[-3:][::-1]
-
-    top_predictions = []
-
-    for index in top_indices:
-
-        predicted_disease = label_map[index]
-
-        score = probabilities[index] * 100
-
-        top_predictions.append(
-            (
-                predicted_disease,
-                score
-            )
-        )
-
-    return (
-        disease,
-        confidence * 100,
-        top_predictions
-    )
-
-
-# ============================================================
-# STANDALONE TEST
+# STANDALONE NORMALIZATION TEST
 # ============================================================
 
 if __name__ == "__main__":
 
-    model, symptoms, label_map = load_model_data()
+    symptoms = load_symptoms()
 
-    print("\nEnter symptoms separated by commas.")
+    print("AI HealthMate Symptom Normalization Test")
+    print(f"Available symptoms: {len(symptoms)}")
 
-    user_input = input("\nEnter symptoms: ")
+    while True:
+        user_input = input(
+            "\nEnter a symptom (or type 'exit'): "
+        ).strip()
 
-    entered_symptoms = [
-        symptom.strip()
-        for symptom in user_input.split(",")
-        if symptom.strip()
-    ]
+        if user_input.lower() == "exit":
+            break
 
-    selected_symptoms = []
-    unrecognized_symptoms = []
+        result = normalize_symptom(user_input, symptoms)
 
-    for symptom in entered_symptoms:
-
-        actual_symptom = normalize_symptom(
-            symptom,
-            symptoms
-        )
-
-        if actual_symptom:
-
-            if actual_symptom not in selected_symptoms:
-                selected_symptoms.append(actual_symptom)
-
+        if result:
+            print(f"Recognized symptom: {result}")
         else:
+            print("Symptom not recognized.")
 
-            if symptom not in unrecognized_symptoms:
-                unrecognized_symptoms.append(symptom)
-
-    print("\n" + "=" * 70)
-    print("SYMPTOM INPUT RESULTS")
-    print("=" * 70)
-
-    print("\nRecognized symptoms:")
-
-    if selected_symptoms:
-
-        for symptom in selected_symptoms:
-            print(f"✓ {symptom}")
-
-    else:
-
-        print("None")
-
-    if unrecognized_symptoms:
-
-        print("\nUnrecognized symptoms:")
-
-        for symptom in unrecognized_symptoms:
-            print(f"✗ {symptom}")
-
-    if not selected_symptoms:
-
-        print("\nNo valid symptoms were entered.")
-        raise SystemExit
-
-    print("\nPredicting disease...")
-
-    disease, confidence, top_predictions = predict_disease(
-        model,
-        symptoms,
-        label_map,
-        selected_symptoms
-    )
-
-    print("\n" + "=" * 70)
-    print("AI HEALTHMATE PREDICTION")
-    print("=" * 70)
-
-    print(f"\nPredicted disease: {disease}")
-
-    print(
-        f"Model confidence score: "
-        f"{confidence:.2f}%"
-    )
-
-    print("\nTop 3 possible predictions:")
-
-    for rank, (predicted_disease, score) in enumerate(
-        top_predictions,
-        start=1
-    ):
-
-        print(
-            f"{rank}. {predicted_disease} "
-            f"({score:.2f}%)"
-        )
-
-    print("\nSelected symptoms:")
-
-    for symptom in selected_symptoms:
-        print(f"- {symptom}")
-
-    print("\n" + "=" * 70)
-    print(
-        "DISCLAIMER: This prediction is for educational and "
-        "decision-support purposes only."
-    )
-
-    print(
-        "It is not a medical diagnosis. Consult a qualified "
-        "healthcare professional for medical advice."
-    )
-
-    print("=" * 70)

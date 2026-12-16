@@ -1,0 +1,22 @@
+{
+    "dataset": "xgboost_clean_dataset.csv",
+    "total_records": 153755,
+    "training_records": 123004,
+    "testing_records": 30751,
+    "features": 377,
+    "disease_classes": 412,
+    "hospital_count": 3,
+    "communication_rounds": 5,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "fedprox_mu": 0.01,
+    "random_state": 42,
+    "model_architecture": [
+        "Dense(256, relu)",
+        "Dropout(0.30)",
+        "Dense(128, relu)",
+        "Dropout(0.20)",
+        "Dense(412, softmax)"
+    ]
+}

@@ -1,0 +1,67 @@
+{
+    "experiment": "DNN-centered equal-weight soft voting",
+    "validation_selection_metric": "macro_f1",
+    "individual_and_hybrid_validation_results": {
+        "DNN": {
+            "accuracy": 0.8866533691787356,
+            "macro_precision": 0.8904206184310678,
+            "macro_recall": 0.8883156720151522,
+            "macro_f1": 0.8870420380600124,
+            "weighted_f1": 0.8879591340289765
+        },
+        "DNN + MLP": {
+            "accuracy": 0.8890816061052814,
+            "macro_precision": 0.8951075730570704,
+            "macro_recall": 0.889925239217952,
+            "macro_f1": 0.8891373168881777,
+            "weighted_f1": 0.8898888914761621
+        },
+        "DNN + XGBoost": {
+            "accuracy": 0.8813632815887608,
+            "macro_precision": 0.8842572750113465,
+            "macro_recall": 0.8822371392370875,
+            "macro_f1": 0.8817931485200721,
+            "weighted_f1": 0.8825858963222288
+        },
+        "DNN + MLP + XGBoost": {
+            "accuracy": 0.8852658052207094,
+            "macro_precision": 0.8892884350920844,
+            "macro_recall": 0.8859220046702835,
+            "macro_f1": 0.8855362082260598,
+            "weighted_f1": 0.8862697113672302
+        }
+    },
+    "best_validation_configuration": "DNN + MLP",
+    "best_validation_metrics": {
+        "accuracy": 0.8890816061052814,
+        "macro_precision": 0.8951075730570704,
+        "macro_recall": 0.889925239217952,
+        "macro_f1": 0.8891373168881777,
+        "weighted_f1": 0.8898888914761621
+    },
+    "dnn_validation_baseline": {
+        "accuracy": 0.8866533691787356,
+        "macro_precision": 0.8904206184310678,
+        "macro_recall": 0.8883156720151522,
+        "macro_f1": 0.8870420380600124,
+        "weighted_f1": 0.8879591340289765
+    },
+    "selected_configuration_and_dnn_test_results_preliminary": {
+        "DNN + MLP": {
+            "accuracy": 0.8924966177541888,
+            "macro_precision": 0.8972328544464472,
+            "macro_recall": 0.8937562593344264,
+            "macro_f1": 0.8923277229621828,
+            "weighted_f1": 0.893242598201434
+        },
+        "DNN": {
+            "accuracy": 0.8916640649391195,
+            "macro_precision": 0.8939963186324935,
+            "macro_recall": 0.8940358255246033,
+            "macro_f1": 0.891766999815001,
+            "weighted_f1": 0.892747143179579
+        }
+    },
+    "elapsed_seconds": 16.95,
+    "note": "The existing test set has been used in previous experiments. Test metrics are preliminary. For a final unbiased estimate, evaluate the selected model on a fresh untouched test set."
+}

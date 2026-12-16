@@ -1,0 +1,31 @@
+{
+  "model": "LightGBM",
+  "dataset": "xgboost_clean_dataset.csv",
+  "records": 153755,
+  "training_records": 123004,
+  "testing_records": 30751,
+  "features": 377,
+  "disease_classes": 412,
+  "accuracy": 0.9437741862053266,
+  "accuracy_percent": 94.37741862053267,
+  "macro_precision": 0.9466447517043658,
+  "macro_recall": 0.9404539644804972,
+  "macro_f1": 0.9424626592195245,
+  "weighted_f1": 0.9439497101618136,
+  "balanced_accuracy": 0.9404539644804972,
+  "training_time_seconds": 175.18721771240234,
+  "prediction_time_seconds": 61.58776354789734,
+  "model_size_mb": 103.63135528564453,
+  "configuration": {
+    "n_estimators": 150,
+    "learning_rate": 0.1,
+    "max_depth": 8,
+    "num_leaves": 31,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "min_child_samples": 20,
+    "reg_lambda": 1.0,
+    "random_state": 42
+  }
+}

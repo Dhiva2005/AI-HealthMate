@@ -1,0 +1,17 @@
+{
+    "algorithm": "FedProx",
+    "hospitals": 3,
+    "rounds": 5,
+    "local_epochs": 3,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "mu": 0.01,
+    "features": 230,
+    "classes": 100,
+    "training_samples": 76870,
+    "test_samples": 19218,
+    "final_accuracy": 0.8889062337392029,
+    "macro_f1": 0.8874584505824274,
+    "weighted_f1": 0.888186905254749,
+    "elapsed_seconds": 591.8636569976807
+}

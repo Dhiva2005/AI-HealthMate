@@ -1,0 +1,39 @@
+{
+    "model_name": "Deep Neural Network",
+    "framework": "TensorFlow/Keras",
+    "architecture": [
+        230,
+        256,
+        128,
+        64,
+        100
+    ],
+    "activation": "ReLU",
+    "output_activation": "Softmax",
+    "loss": "Sparse categorical cross-entropy",
+    "optimizer": "Adam",
+    "epochs_completed": 37,
+    "input_features": 230,
+    "disease_classes": 100,
+    "training_samples": 65339,
+    "validation_samples": 11531,
+    "test_samples": 19218,
+    "validation_metrics": {
+        "accuracy": 0.8866533691787356,
+        "macro_precision": 0.8904206184310678,
+        "macro_recall": 0.8883156720151522,
+        "macro_f1": 0.8870420380600124,
+        "weighted_f1": 0.8879591340289765
+    },
+    "test_metrics": {
+        "accuracy": 0.8916640649391195,
+        "macro_precision": 0.8939963186324935,
+        "macro_recall": 0.8940358255246033,
+        "macro_f1": 0.891766999815001,
+        "weighted_f1": 0.892747143179579
+    },
+    "training_time_seconds": 58.96,
+    "model_file": "dnn_model.keras",
+    "label_encoder_file": "label_encoder.joblib",
+    "note": "Test results are preliminary because the test set has been used in earlier model experiments."
+}

@@ -1,0 +1,39 @@
+NEW DATASET QUALITY REPORT
+========================================
+Rows: 246945
+Columns: 378
+Symptom features: 377
+Unique diseases: 773
+Missing cells: 0
+Exact duplicate rows: 57298
+Duplicate symptom patterns (including same-label repeats): 77057
+Unique symptom patterns: 169888
+Symptom patterns associated with multiple diseases: 12634
+Diseases with fewer than 10 records: 96
+Diseases with fewer than 30 records: 191
+
+10 least frequent diseases:
+diseases
+turner syndrome             1
+kaposi sarcoma              1
+typhoid fever               1
+open wound due to trauma    1
+open wound of the chest     1
+open wound of the knee      1
+chronic ulcer               1
+heat stroke                 1
+myocarditis                 1
+high blood pressure         1
+
+10 most frequent diseases:
+diseases
+cystitis                          1219
+vulvodynia                        1218
+nose disorder                     1218
+complex regional pain syndrome    1217
+spondylosis                       1216
+peripheral nerve disorder         1215
+vaginal cyst                      1215
+conjunctivitis due to allergy     1215
+hypoglycemia                      1215
+esophagitis                       1215

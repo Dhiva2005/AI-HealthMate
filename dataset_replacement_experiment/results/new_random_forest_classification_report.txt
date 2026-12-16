@@ -1,0 +1,106 @@
+                                              precision    recall  f1-score   support
+
+                           actinic keratosis       0.88      0.77      0.82       164
+                         acute bronchiolitis       0.96      0.93      0.95       255
+                            acute bronchitis       0.81      0.72      0.76       262
+                          acute bronchospasm       0.63      0.77      0.69       162
+                         acute kidney injury       0.96      0.99      0.98       145
+                          acute pancreatitis       0.86      0.90      0.88       231
+                             acute sinusitis       0.90      0.90      0.90       149
+                                     allergy       0.95      0.98      0.97       163
+                                      angina       0.94      0.97      0.95       155
+                                     anxiety       0.93      0.98      0.96       230
+                                appendicitis       0.91      0.86      0.88       170
+                        arthritis of the hip       0.99      0.97      0.98       256
+                                      asthma       0.77      0.80      0.78       164
+          benign prostatic hyperplasia (bph)       1.00      0.99      1.00       250
+                           brachial neuritis       0.95      0.92      0.94       157
+                                    bursitis       0.99      0.98      0.99       251
+                      carpal tunnel syndrome       0.96      0.94      0.95       158
+                               cholecystitis       0.89      0.77      0.82       242
+                           chronic back pain       0.98      0.98      0.98       167
+                        chronic constipation       0.93      0.94      0.94       185
+chronic obstructive pulmonary disease (copd)       0.60      0.69      0.64       169
+                                 common cold       0.87      0.89      0.88       173
+              complex regional pain syndrome       0.94      0.92      0.93       248
+                                  concussion       1.00      0.99      1.00       232
+                              conjunctivitis       0.94      0.98      0.96       172
+               conjunctivitis due to allergy       0.92      0.94      0.93       249
+                          contact dermatitis       0.80      0.83      0.82       150
+                            cornea infection       0.93      0.90      0.92       162
+                                       croup       0.87      0.86      0.87       161
+                                    cystitis       0.86      0.86      0.86       232
+                   degenerative disc disease       0.66      0.76      0.70       150
+                               dental caries       0.98      1.00      0.99       255
+                                  depression       0.87      0.85      0.86       176
+                    developmental disability       0.99      0.99      0.99       144
+                                 diaper rash       1.00      0.98      0.99       154
+                              diverticulitis       0.84      0.89      0.86       246
+                               drug reaction       0.96      0.99      0.98       159
+                             ear drum damage       0.96      0.94      0.95       163
+                                      eczema       0.80      0.81      0.81       232
+                                 esophagitis       0.90      0.97      0.94       245
+  eustachian tube dysfunction (ear disorder)       0.97      0.98      0.97       163
+                fungal infection of the hair       0.80      0.80      0.80       228
+                                   gallstone       0.67      0.78      0.72       155
+                 gastrointestinal hemorrhage       0.94      0.96      0.95       230
+                                        gout       0.97      0.98      0.98       265
+                                 gum disease       0.99      0.97      0.98       160
+                                heart attack       0.98      0.97      0.98       168
+                               heart failure       0.99      0.96      0.97       168
+                                 hemorrhoids       0.95      0.92      0.93       171
+                              herniated disk       0.76      0.86      0.81       150
+                               hiatal hernia       0.97      0.94      0.96       181
+                      hyperemesis gravidarum       0.98      0.95      0.96       174
+                  hypertensive heart disease       0.94      0.97      0.95       171
+                                hypoglycemia       0.99      0.99      0.99       192
+           idiopathic excessive menstruation       0.88      0.92      0.90       167
+        idiopathic irregular menstrual cycle       0.90      0.87      0.89       162
+             idiopathic painful menstruation       0.88      0.93      0.90       168
+                  infectious gastroenteritis       0.74      0.68      0.71       246
+                           injury to the arm       0.96      0.98      0.97       242
+                           injury to the leg       0.98      0.98      0.98       242
+                         injury to the trunk       0.98      0.97      0.97       166
+                               liver disease       0.99      0.98      0.98       258
+                        macular degeneration       0.98      0.97      0.97       166
+                             marijuana abuse       0.82      0.79      0.80       248
+                          multiple sclerosis       0.95      0.99      0.97       165
+               noninfectious gastroenteritis       0.73      0.71      0.72       267
+                               nose disorder       0.93      0.92      0.93       246
+               obstructive sleep apnea (osa)       1.00      0.99      0.99       239
+              otitis externa (swimmer's ear)       0.95      0.90      0.93       162
+                                otitis media       0.87      0.90      0.88       172
+                     pain after an operation       0.93      0.96      0.94       169
+                              panic disorder       0.97      0.91      0.94       161
+                 pelvic inflammatory disease       0.93      0.90      0.91       167
+                   peripheral nerve disorder       0.95      0.93      0.94       233
+                        personality disorder       0.52      0.64      0.58       145
+                                   pneumonia       0.80      0.78      0.79       251
+                    problem during pregnancy       0.94      0.90      0.92       169
+                                   psoriasis       0.75      0.79      0.77       155
+                     pyogenic skin infection       0.98      0.98      0.98       172
+                             rectal disorder       0.89      0.93      0.91       173
+                               schizophrenia       0.78      0.68      0.73       151
+              seasonal allergies (hay fever)       0.97      0.94      0.96       172
+                              sebaceous cyst       0.97      0.98      0.98       169
+                                      sepsis       0.98      0.93      0.95       170
+                          sickle cell crisis       0.92      0.95      0.93       179
+                           sinus bradycardia       0.98      0.95      0.96       157
+                  skin pigmentation disorder       0.62      0.57      0.60       137
+                                  skin polyp       0.59      0.60      0.60       158
+                             spinal stenosis       0.79      0.80      0.79       250
+                                 spondylosis       0.86      0.75      0.80       221
+                        spontaneous abortion       0.86      0.81      0.83       230
+                            sprain or strain       0.95      0.95      0.95       245
+                                strep throat       0.98      0.91      0.94       233
+                                        stye       0.99      0.97      0.98       147
+          temporary or benign blood in urine       0.80      0.79      0.79       142
+                        threatened pregnancy       0.75      0.86      0.80       173
+                     urinary tract infection       0.90      0.95      0.92       158
+                                vaginal cyst       0.80      0.76      0.78       240
+                                   vaginitis       1.00      0.93      0.96       161
+                                  vulvodynia       0.90      0.93      0.92       249
+
+                                    accuracy                           0.89     19217
+                                   macro avg       0.89      0.89      0.89     19217
+                                weighted avg       0.90      0.89      0.89     19217
